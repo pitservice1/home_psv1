@@ -2,7 +2,7 @@
 <html lang="id">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <title>BAS System</title>
     
     <!-- FAVICON -->
@@ -25,6 +25,10 @@
             --radius: 4px;
         }
 
+        html, body {
+            touch-action: manipulation;
+            -webkit-text-size-adjust: 100%;
+        }
         body { 
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
             background-color: var(--bg); 
@@ -150,6 +154,19 @@
         }
         .btn-back-home:hover { background: rgba(255,255,255,0.28); }
 
+        .empty-search-state {
+            display: none;
+            text-align: center;
+            padding: 36px 16px;
+            background: #fff;
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+            color: var(--text-sub);
+            font-size: 12px;
+            margin-top: 8px;
+        }
+        .empty-search-state.show { display: block; }
+
         @media (max-width: 768px) {
             .img-header { height: 130px; }
             .btn-home-nav span { display: none; }
@@ -263,6 +280,11 @@
             </div>
 
         </div>
+
+        <div id="emptySearchState" class="empty-search-state">
+            <i class="fa-solid fa-magnifying-glass mb-2" style="font-size: 18px; color: var(--text-muted);"></i>
+            <div>Tidak ada laporan yang cocok dengan kata kunci "<b id="searchKeywordLabel"></b>".</div>
+        </div>
     </main>
 
     <!-- IFRAME SECTION -->
@@ -281,7 +303,6 @@
                     <i class="fa-solid fa-circle-notch fa-spin me-2"></i> Memuat Dashboard...
                 </span>
             </div>
-            <!-- GANTI <_blank> MENJADI <iframe> -->
             <iframe id="data_blank" src="" class="w-100 h-100 border-0 position-relative" style="z-index: 10;" onload="document.getElementById('_blankLoader').style.display='none';"></iframe>
         </div>
     </div>
@@ -315,6 +336,80 @@
             
             document.body.style.overflow = 'auto';
         }
+
+        // Pencarian real-time kartu berdasarkan judul, deskripsi, atau badge
+        (function initRealtimeSearch() {
+            const searchInput = document.querySelector('.search-input');
+            const emptyState = document.getElementById('emptySearchState');
+            const keywordLabel = document.getElementById('searchKeywordLabel');
+            const cardCols = [...document.querySelectorAll('main .row > [class*="col-"]')];
+
+            if (!searchInput) return;
+
+            function filterCards() {
+                const q = searchInput.value.trim().toLowerCase();
+                let visibleCount = 0;
+
+                cardCols.forEach(col => {
+                    const title = (col.querySelector('.card-title')?.textContent || '').toLowerCase();
+                    const desc  = (col.querySelector('.card-text')?.textContent || '').toLowerCase();
+                    const badge = (col.querySelector('.badge-custom')?.textContent || '').toLowerCase();
+                    const hay   = `${title} ${desc} ${badge}`;
+
+                    const isMatch = !q || hay.includes(q);
+                    col.classList.toggle('d-none', !isMatch);
+                    if (isMatch) visibleCount++;
+                });
+
+                if (emptyState && keywordLabel) {
+                    keywordLabel.textContent = searchInput.value.trim();
+                    emptyState.classList.toggle('show', q.length > 0 && visibleCount === 0);
+                }
+            }
+
+            searchInput.addEventListener('input', filterCards);
+            searchInput.addEventListener('search', filterCards);
+        })();
+
+        // Blokir pinch zoom & double-tap zoom di ruang lingkup PWA
+        (function lockPwaZoom() {
+            const isStandalone =
+                window.matchMedia('(display-mode: standalone)').matches ||
+                window.matchMedia('(display-mode: fullscreen)').matches ||
+                window.navigator.standalone === true ||
+                window.self !== window.top;
+
+            if (!isStandalone) return;
+
+            ['gesturestart', 'gesturechange', 'gestureend'].forEach(evt => {
+                document.addEventListener(evt, e => e.preventDefault(), { passive: false });
+            });
+
+            document.addEventListener('touchmove', e => {
+                if (e.touches && e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            }, { passive: false });
+
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', e => {
+                const now = Date.now();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, { passive: false });
+
+            const iframe = document.getElementById('data_blank');
+            if (iframe) {
+                iframe.style.touchAction = 'manipulation';
+                iframe.addEventListener('load', () => {
+                    try {
+                        iframe.contentWindow.postMessage({ type: 'LOCK_PWA_ZOOM', lock: true }, '*');
+                    } catch (_) {}
+                });
+            }
+        })();
     </script>
     
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
