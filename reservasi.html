@@ -51,13 +51,13 @@ body {
 header {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
   color: #fff;
-  padding: 8px 14px;
+  padding: 6px 10px;
   display: flex;
   align-items: center;
   flex-shrink: 0;
   z-index: 100;
   box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
-  min-height: 52px;
+  min-height: 46px;
 }
 
 .header-content {
@@ -65,7 +65,7 @@ header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
+  gap: 6px;
 }
 
 /* ===== HOME BUTTON (link eksternal) ===== */
@@ -73,14 +73,14 @@ header {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 34px;
-  height: 34px;
+  width: 32px;
+  height: 32px;
   border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.28);
   color: #fff;
   text-decoration: none;
-  font-size: 14px;
+  font-size: 13px;
   flex-shrink: 0;
   transition: var(--transition);
 }
@@ -90,30 +90,29 @@ header {
 }
 .home-link.hide-on-embed { display: none; }
 
-/* ===== NAVIGATION MENU ===== */
+/* ===== NAVIGATION MENU - RAPAT ===== */
 .nav-menu {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   flex-wrap: nowrap;
   overflow-x: auto;
   scrollbar-width: none;
   -ms-overflow-style: none;
-  padding: 2px 0;
+  padding: 0;
   flex: 1;
 }
-
 .nav-menu::-webkit-scrollbar { display: none; }
 
 .nav-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding: 7px 12px;
+  gap: 4px;
+  padding: 5px 8px;
   border-radius: var(--radius);
   background: rgba(255, 255, 255, 0.15);
   border: 1px solid rgba(255, 255, 255, 0.28);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 600;
   color: #fff;
   cursor: pointer;
@@ -122,7 +121,7 @@ header {
   letter-spacing: 0.2px;
 }
 
-.nav-item i { font-size: 12px; }
+.nav-item i { font-size: 11px; }
 .nav-item .nav-label { display: inline; }
 
 .nav-item:hover { background: rgba(255, 255, 255, 0.28); }
@@ -141,8 +140,8 @@ header {
 /* ===== BACK BUTTON ===== */
 .back-btn {
   display: none;
-  padding: 6px 12px;
-  font-size: 11px;
+  padding: 5px 9px;
+  font-size: 10px;
   font-weight: 600;
   background: rgba(255, 255, 255, 0.15);
   color: #fff;
@@ -150,14 +149,14 @@ header {
   border-radius: var(--radius);
   cursor: pointer;
   align-items: center;
-  gap: 6px;
+  gap: 5px;
   white-space: nowrap;
   font-family: inherit;
   transition: var(--transition);
   flex-shrink: 0;
 }
 .back-btn:hover { background: rgba(255, 255, 255, 0.28); }
-.back-btn i { font-size: 11px; }
+.back-btn i { font-size: 10px; }
 
 /* ===== MAIN ===== */
 .main-container {
@@ -400,12 +399,12 @@ iframe {
 
 /* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
-  header { padding: 6px 10px; min-height: 48px; gap: 6px; }
+  header { padding: 5px 8px; min-height: 44px; gap: 5px; }
   .home-link { width: 30px; height: 30px; font-size: 12px; }
-  .nav-item { padding: 6px 9px; font-size: 10px; gap: 4px; }
+  .nav-item { padding: 5px 7px; font-size: 10px; gap: 3px; }
   .nav-item i { font-size: 11px; }
   .nav-item .nav-label { display: none; }
-  .back-btn { padding: 5px 9px; font-size: 10px; }
+  .back-btn { padding: 4px 8px; font-size: 10px; }
 
   .main-container { padding: 6px; }
   .dashboard-cards { grid-template-columns: repeat(2, 1fr); gap: 6px; }
@@ -424,9 +423,9 @@ iframe {
 }
 
 @media (max-width: 480px) {
-  header { padding: 5px 8px; }
+  header { padding: 4px 6px; }
   .home-link { width: 28px; height: 28px; }
-  .nav-item { padding: 5px 8px; font-size: 9px; }
+  .nav-item { padding: 4px 6px; font-size: 9px; }
   .nav-item i { font-size: 10px; }
   .main-container { padding: 4px; }
   .dashboard-cards { gap: 4px; }
@@ -448,15 +447,8 @@ iframe {
       <i class="fa-solid fa-house"></i>
     </a>
 
-    <div class="nav-item"
-      data-title="Last Row"
-      data-url="https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit#gid=0&range=A10000"
-      onclick="handleNavClick(this, 'url')">
-      
-      <i class="fa-solid fa-angles-down"></i>
-      <span class="nav-label">Last Row</span>
-      
-      </div>
+    <!-- NAV - disembunyikan saat di Dashboard, muncul saat buka menu -->
+    <nav class="nav-menu" id="navMenu">
       <div class="nav-item" data-title="Reservasi" data-url="https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=0#gid=0" onclick="handleNavClick(this, 'url')">
         <i class="fa-solid fa-cart-shopping"></i>
         <span class="nav-label">Reservasi</span>
@@ -585,6 +577,7 @@ const frame = document.getElementById('konten');
 const loader = document.getElementById('loader');
 const backBtn = document.getElementById('backBtn');
 const navItems = document.querySelectorAll('.nav-item');
+const navMenu = document.getElementById('navMenu');
 const welcomeSection = document.getElementById('welcomeSection');
 const dashboardCards = document.getElementById('dashboardCards');
 const mainHeader = document.getElementById('mainHeader');
@@ -615,11 +608,13 @@ function resetWelcome() {
 
 function setDashboardMode(isDashboard) {
   if (isDashboard) {
-    // Di dashboard: sembunyikan nav Home, tampilkan home-link eksternal
+    // Di dashboard: sembunyikan nav atas, tampilkan home-link eksternal
+    if (navMenu) navMenu.style.display = 'none';
     if (homeNav) homeNav.classList.add('hide-on-dashboard');
     if (homeLink) homeLink.classList.remove('hide-on-embed');
   } else {
-    // Di embed: tampilkan nav Home (untuk kembali), sembunyikan home-link eksternal
+    // Di embed: tampilkan nav atas, sembunyikan home-link eksternal
+    if (navMenu) navMenu.style.display = 'flex';
     if (homeNav) homeNav.classList.remove('hide-on-dashboard');
     if (homeLink) homeLink.classList.add('hide-on-embed');
   }
