@@ -6,7 +6,6 @@
 <title>Dashboard Reservasi — PIT Service Air</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
 :root {
   --primary: #1e3a8a;
@@ -26,405 +25,121 @@
   --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.1);
   --transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  -webkit-tap-highlight-color: transparent;
-}
-
+* { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  background: var(--bg);
-  color: var(--text-main);
-  height: 100vh;
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  font-size: 13px;
-  line-height: 1.5;
-  -webkit-font-smoothing: antialiased;
+  background: var(--bg); color: var(--text-main); height: 100vh;
+  display: flex; flex-direction: column; overflow: hidden;
+  font-size: 13px; line-height: 1.5; -webkit-font-smoothing: antialiased;
 }
-
-/* ===== HEADER BIRU ===== */
 header {
   background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-  color: #fff;
-  padding: 6px 10px;
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-  z-index: 100;
-  box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
-  min-height: 46px;
+  color: #fff; padding: 6px 10px; display: flex; align-items: center;
+  flex-shrink: 0; z-index: 100; box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25); min-height: 46px;
 }
-
-.header-content {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-/* ===== HOME BUTTON (link eksternal) ===== */
+.header-content { width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
 .home-link {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  color: #fff;
-  text-decoration: none;
-  font-size: 13px;
-  flex-shrink: 0;
-  transition: var(--transition);
+  display: flex; align-items: center; justify-content: center; width: 32px; height: 32px;
+  border-radius: var(--radius); background: rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.28); color: #fff; text-decoration: none;
+  font-size: 13px; flex-shrink: 0; transition: var(--transition);
 }
-.home-link:hover {
-  background: rgba(255, 255, 255, 0.28);
-  transform: translateY(-1px);
-}
+.home-link:hover { background: rgba(255, 255, 255, 0.28); transform: translateY(-1px); }
 .home-link.hide-on-embed { display: none; }
-
-/* ===== NAVIGATION MENU - RAPAT ===== */
-.nav-menu {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-  padding: 0;
-  flex: 1;
-}
+.nav-menu { display: flex; align-items: center; gap: 4px; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -ms-overflow-style: none; padding: 0; flex: 1; }
 .nav-menu::-webkit-scrollbar { display: none; }
-
 .nav-item {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  padding: 5px 8px;
-  border-radius: var(--radius);
-  background: rgba(255, 255, 255, 0.15);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  font-size: 10px;
-  font-weight: 600;
-  color: #fff;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: var(--transition);
-  letter-spacing: 0.2px;
+  display: flex; align-items: center; gap: 4px; padding: 5px 8px; border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.15); border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 10px; font-weight: 600; color: #fff; cursor: pointer; white-space: nowrap;
+  transition: var(--transition); letter-spacing: 0.2px;
 }
-
 .nav-item i { font-size: 11px; }
 .nav-item .nav-label { display: inline; }
-
 .nav-item:hover { background: rgba(255, 255, 255, 0.28); }
-
-.nav-item.active {
-  background: #fff;
-  color: var(--primary);
-  border-color: #fff;
-  box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18);
-}
+.nav-item.active { background: #fff; color: var(--primary); border-color: #fff; box-shadow: 0 4px 10px rgba(15, 23, 42, 0.18); }
 .nav-item.active i { color: var(--primary); }
-
-/* Sembunyikan nav Home saat di dashboard */
 .nav-item[data-title="Dashboard"].hide-on-dashboard { display: none; }
-
-/* ===== BACK BUTTON ===== */
+/* ===== BACK BUTTON - KIRI, ICON SAJA ===== */
 .back-btn {
-  display: none;
-  padding: 5px 9px;
-  font-size: 10px;
-  font-weight: 600;
-  background: rgba(255, 255, 255, 0.15);
-  color: #fff;
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  border-radius: var(--radius);
-  cursor: pointer;
-  align-items: center;
-  gap: 5px;
-  white-space: nowrap;
-  font-family: inherit;
-  transition: var(--transition);
-  flex-shrink: 0;
+  display: none; width: 32px; height: 32px; padding: 0;
+  font-size: 13px; background: rgba(255, 255, 255, 0.15); color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.28); border-radius: var(--radius);
+  cursor: pointer; align-items: center; justify-content: center;
+  font-family: inherit; transition: var(--transition); flex-shrink: 0;
 }
 .back-btn:hover { background: rgba(255, 255, 255, 0.28); }
-.back-btn i { font-size: 10px; }
-
-/* ===== MAIN ===== */
-.main-container {
-  flex: 1;
-  overflow-y: auto;
-  position: relative;
-  padding: 8px;
-}
-
-/* ===== WELCOME ===== */
+.back-btn i { font-size: 13px; }
+.main-container { flex: 1; overflow-y: auto; position: relative; padding: 8px; }
 .welcome-section {
-  background: #fff;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px 16px;
-  margin-bottom: 8px;
-  box-shadow: var(--shadow-sm);
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  max-height: 200px;
-  opacity: 1;
-  overflow: hidden;
+  background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+  padding: 12px 16px; margin-bottom: 8px; box-shadow: var(--shadow-sm);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); max-height: 200px; opacity: 1; overflow: hidden;
 }
-
-.welcome-section.hide {
-  max-height: 0;
-  opacity: 0;
-  padding: 0 16px;
-  margin: 0;
-  border: none;
-  pointer-events: none;
-}
-
-.welcome-title {
-  font-size: 15px;
-  font-weight: 700;
-  margin-bottom: 2px;
-  color: var(--primary);
-  text-transform: uppercase;
-  letter-spacing: 0.3px;
-}
-
-.welcome-subtitle {
-  font-size: 11px;
-  color: var(--text-sub);
-  line-height: 1.5;
-}
-
-/* ===== DASHBOARD GRID ===== */
-.dashboard-cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 8px;
-  max-width: 1400px;
-  margin: 0 auto;
-}
-
-/* ===== CARD ===== */
+.welcome-section.hide { max-height: 0; opacity: 0; padding: 0 16px; margin: 0; border: none; pointer-events: none; }
+.welcome-title { font-size: 15px; font-weight: 700; margin-bottom: 2px; color: var(--primary); text-transform: uppercase; letter-spacing: 0.3px; }
+.welcome-subtitle { font-size: 11px; color: var(--text-sub); line-height: 1.5; }
+.dashboard-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; max-width: 1400px; margin: 0 auto; }
 .card {
-  background: #fff;
-  border-radius: var(--radius);
-  padding: 12px;
-  box-shadow: var(--shadow-sm);
-  border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  text-align: left;
-  cursor: pointer;
-  transition: var(--transition);
-  user-select: none;
-  position: relative;
-  overflow: hidden;
-  min-height: 110px;
+  background: #fff; border-radius: var(--radius); padding: 12px; box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border); display: flex; flex-direction: column; align-items: flex-start;
+  text-align: left; cursor: pointer; transition: var(--transition); user-select: none;
+  position: relative; overflow: hidden; min-height: 110px;
 }
-
-.card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: var(--primary);
-  opacity: 0;
-  transition: var(--transition);
-}
-
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1);
-  border-color: var(--primary-light);
-}
-
+.card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--primary); opacity: 0; transition: var(--transition); }
+.card:hover { transform: translateY(-2px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.1); border-color: var(--primary-light); }
 .card:hover::before { opacity: 1; }
 .card:active { transform: translateY(0); }
-
-.card-icon {
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radius);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 8px;
-  background: var(--primary-soft);
-  border: 1px solid #bfdbfe;
-  color: var(--primary);
-  flex-shrink: 0;
-}
-
-.card-icon i {
-  font-size: 15px;
-  transition: var(--transition);
-}
-
+.card-icon { width: 34px; height: 34px; border-radius: var(--radius); display: flex; align-items: center; justify-content: center; margin-bottom: 8px; background: var(--primary-soft); border: 1px solid #bfdbfe; color: var(--primary); flex-shrink: 0; }
+.card-icon i { font-size: 15px; transition: var(--transition); }
 .card:hover .card-icon i { transform: scale(1.1); }
-
-.card-icon.general {
-  background: #ede9fe;
-  border-color: #ddd6fe;
-  color: var(--purple);
-}
-
-.card-icon.chemical {
-  background: #dcfce7;
-  border-color: #bbf7d0;
-  color: var(--green);
-}
-
-.card-icon.database {
-  background: #cffafe;
-  border-color: #a5f3fc;
-  color: var(--teal);
-}
-
-.card-title {
-  font-size: 12px;
-  font-weight: 700;
-  margin-bottom: 2px;
-  color: var(--text-main);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  width: 100%;
-}
-
-.card-caption {
-  font-size: 10px;
-  line-height: 1.4;
-  color: var(--text-sub);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* ===== IFRAME ===== */
-iframe {
-  width: 100%;
-  height: 100%;
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  display: none;
-  background: #fff;
-}
-
-/* ===== LOADER ===== */
+.card-icon.general { background: #ede9fe; border-color: #ddd6fe; color: var(--purple); }
+.card-icon.chemical { background: #dcfce7; border-color: #bbf7d0; color: var(--green); }
+.card-icon.database { background: #cffafe; border-color: #a5f3fc; color: var(--teal); }
+.card-title { font-size: 12px; font-weight: 700; margin-bottom: 2px; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; width: 100%; }
+.card-caption { font-size: 10px; line-height: 1.4; color: var(--text-sub); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+iframe { width: 100%; height: 100%; border: 1px solid var(--border); border-radius: var(--radius); display: none; background: #fff; }
 .loader {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 34px;
-  height: 34px;
-  border-radius: 50%;
-  border: 3px solid var(--border);
-  border-top-color: var(--primary);
-  transform: translate(-50%, -50%);
-  animation: spin 0.8s linear infinite;
-  display: none;
-  z-index: 10;
+  position: absolute; inset: 0; background: rgba(255,255,255,.88);
+  display: none; align-items: center; justify-content: center; flex-direction: column;
+  gap: 10px; z-index: 20;
 }
-
-@keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
-
-/* ===== FLOATING HOME ===== */
+.loader .spinner { width: 38px; height: 38px; border-radius: 50%; border: 3px solid var(--border); border-top-color: var(--primary); animation: spin 0.8s linear infinite; }
+.loader .loader-text { font-size: 12px; font-weight: 600; color: var(--primary); }
+@keyframes spin { to { transform: rotate(360deg); } }
 .floating-home-btn {
-  position: fixed;
-  bottom: 16px;
-  right: 16px;
-  width: 44px;
-  height: 44px;
-  border-radius: var(--radius);
-  border: 1px solid var(--primary-dark);
-  background: var(--primary);
-  color: #fff;
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.35);
-  cursor: pointer;
-  transition: var(--transition);
-  font-size: 16px;
+  position: fixed; bottom: 16px; right: 16px; width: 44px; height: 44px;
+  border-radius: var(--radius); border: 1px solid var(--primary-dark); background: var(--primary);
+  color: #fff; display: none; align-items: center; justify-content: center; z-index: 1000;
+  box-shadow: 0 4px 12px rgba(30, 58, 138, 0.35); cursor: pointer; transition: var(--transition); font-size: 16px;
 }
-
-.floating-home-btn:hover {
-  background: var(--primary-dark);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(30, 58, 138, 0.4);
-}
-
-/* ===== FOOTER ===== */
-.footer {
-  padding: 6px 14px;
-  font-size: 10px;
-  text-align: center;
-  border-top: 1px solid var(--border);
-  color: var(--text-muted);
-  background: #fff;
-  flex-shrink: 0;
-  font-weight: 500;
-}
-
-/* ===== WARNING MESSAGE ===== */
-.warning-message {
-  display: none;
-  background: #fef3c7;
-  border: 1px solid #fde68a;
-  border-radius: var(--radius);
-  padding: 8px 12px;
-  margin-bottom: 8px;
-  color: #92400e;
-  font-size: 11px;
-  align-items: center;
-  gap: 8px;
-  font-weight: 500;
-}
-
+.floating-home-btn:hover { background: var(--primary-dark); transform: translateY(-2px); box-shadow: 0 8px 20px rgba(30, 58, 138, 0.4); }
+.footer { padding: 6px 14px; font-size: 10px; text-align: center; border-top: 1px solid var(--border); color: var(--text-muted); background: #fff; flex-shrink: 0; font-weight: 500; }
+.warning-message { display: none; background: #fef3c7; border: 1px solid #fde68a; border-radius: var(--radius); padding: 8px 12px; margin-bottom: 8px; color: #92400e; font-size: 11px; align-items: center; gap: 8px; font-weight: 500; }
 .warning-message i { font-size: 13px; }
-
-/* ===== RESPONSIVE ===== */
 @media (max-width: 768px) {
   header { padding: 5px 8px; min-height: 44px; gap: 5px; }
   .home-link { width: 30px; height: 30px; font-size: 12px; }
+  .back-btn { width: 30px; height: 30px; font-size: 12px; }
   .nav-item { padding: 5px 7px; font-size: 10px; gap: 3px; }
   .nav-item i { font-size: 11px; }
   .nav-item .nav-label { display: none; }
-  .back-btn { padding: 4px 8px; font-size: 10px; }
-
   .main-container { padding: 6px; }
   .dashboard-cards { grid-template-columns: repeat(2, 1fr); gap: 6px; }
   .welcome-section { padding: 10px 12px; margin-bottom: 6px; }
   .welcome-title { font-size: 12px; }
   .welcome-subtitle { font-size: 10px; }
-
   .card { padding: 10px; min-height: 100px; }
   .card-icon { width: 30px; height: 30px; font-size: 13px; }
   .card-title { font-size: 11px; }
   .card-caption { font-size: 9px; }
-
   .floating-home-btn { width: 40px; height: 40px; font-size: 14px; bottom: 12px; right: 12px; }
-
   .footer { font-size: 9px; padding: 5px 8px; }
 }
-
 @media (max-width: 480px) {
   header { padding: 4px 6px; }
   .home-link { width: 28px; height: 28px; }
+  .back-btn { width: 28px; height: 28px; }
   .nav-item { padding: 4px 6px; font-size: 9px; }
   .nav-item i { font-size: 10px; }
   .main-container { padding: 4px; }
@@ -436,142 +151,41 @@ iframe {
 }
 </style>
 </head>
-
 <body>
-
-<!-- HEADER -->
 <header id="mainHeader">
   <div class="header-content">
-    <!-- Home link ke halaman utama -->
-    <a href="https://pitservice1.github.io/home_psv1/" class="home-link" id="homeLink" title="Halaman Utama">
-      <i class="fa-solid fa-house"></i>
-    </a>
-
-    <!-- NAV - disembunyikan saat di Dashboard, muncul saat buka menu -->
+    <button class="back-btn" id="backBtn" onclick="showDashboard()" title="Kembali"><i class="fa-solid fa-arrow-left"></i></button>
+    <a href="https://pitservice1.github.io/home_psv1/" class="home-link" id="homeLink" title="Halaman Utama"><i class="fa-solid fa-house"></i></a>
     <nav class="nav-menu" id="navMenu">
-      <div class="nav-item" data-title="Reservasi" data-url="https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=0#gid=0" onclick="handleNavClick(this, 'url')">
-        <i class="fa-solid fa-cart-shopping"></i>
-        <span class="nav-label">Reservasi</span>
-      </div>
-      <div class="nav-item" data-title="PR ke SM" data-url="https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=550880208#gid=550880208" onclick="handleNavClick(this, 'url')">
-        <i class="fa-solid fa-file-signature"></i>
-        <span class="nav-label">PR ke SM</span>
-      </div>
-      <div class="nav-item" data-title="FPPK & PR" data-url="https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=550880208#gid=550880208" onclick="handleNavClick(this, 'url')">
-        <i class="fa-solid fa-boxes-stacked"></i>
-        <span class="nav-label">FPPK & PR</span>
-      </div>
-      <div class="nav-item" data-title="General" data-url="https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=1466667055#gid=1466667055" onclick="handleNavClick(this, 'url')">
-        <i class="fa-solid fa-file-lines"></i>
-        <span class="nav-label">General</span>
-      </div>
-      <div class="nav-item" data-title="Reservasi Chemical" data-url="https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=1717739842#gid=1717739842" onclick="handleNavClick(this, 'url')">
-        <i class="fa-solid fa-flask"></i>
-        <span class="nav-label">Chemical</span>
-      </div>
-      <div class="nav-item" data-title="Creat Reservasi" data-url="https://erp.sap.pamapersada.net/sap/bc/ui2/flp?sap-client=300&sap-language=EN#Shell-home" onclick="handleNavClick(this, 'blank')">
-        <i class="fa-solid fa-pen"></i>
-        <span class="nav-label">Creat Reservasi</span>
-      </div>
+      <div class="nav-item" data-title="Reservasi" data-url="https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=0#gid=0" onclick="handleNavClick(this, 'url')"><i class="fa-solid fa-cart-shopping"></i><span class="nav-label">Reservasi</span></div>
+      <div class="nav-item" data-title="PR ke SM" data-url="https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=550880208#gid=550880208" onclick="handleNavClick(this, 'url')"><i class="fa-solid fa-file-signature"></i><span class="nav-label">PR ke SM</span></div>
+      <div class="nav-item" data-title="FPPK & PR" data-url="https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=550880208#gid=550880208" onclick="handleNavClick(this, 'url')"><i class="fa-solid fa-boxes-stacked"></i><span class="nav-label">FPPK & PR</span></div>
+      <div class="nav-item" data-title="General" data-url="https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=1466667055#gid=1466667055" onclick="handleNavClick(this, 'url')"><i class="fa-solid fa-file-lines"></i><span class="nav-label">General</span></div>
+      <div class="nav-item" data-title="Reservasi Chemical" data-url="https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=1717739842#gid=1717739842" onclick="handleNavClick(this, 'url')"><i class="fa-solid fa-flask"></i><span class="nav-label">Chemical</span></div>
+      <div class="nav-item" data-title="Creat Reservasi" data-url="https://erp.sap.pamapersada.net/sap/bc/ui2/flp?sap-client=300&sap-language=EN#Shell-home" onclick="handleNavClick(this, 'blank')"><i class="fa-solid fa-pen"></i><span class="nav-label">Creat Reservasi</span></div>
     </nav>
-
-    <button class="back-btn" id="backBtn" onclick="showDashboard()">
-      <i class="fa-solid fa-arrow-left"></i> <span>Back</span>
-    </button>
   </div>
 </header>
-
-<!-- Floating Home Button (untuk mode Database) -->
-<button class="floating-home-btn" id="floatingHomeBtn" onclick="showDashboard()" title="Kembali ke Dashboard">
-  <i class="fa-solid fa-house"></i>
-</button>
-
+<button class="floating-home-btn" id="floatingHomeBtn" onclick="showDashboard()" title="Kembali ke Dashboard"><i class="fa-solid fa-house"></i></button>
 <div class="main-container">
-  <!-- Warning Message -->
-  <div class="warning-message" id="warningMessage">
-    <i class="fa-solid fa-circle-info"></i>
-    <span>Jika halaman tidak muncul, pastikan Anda sudah login ke akun Google yang sesuai</span>
-  </div>
-
-  <!-- Welcome Section -->
+  <div class="warning-message" id="warningMessage"><i class="fa-solid fa-circle-info"></i><span>Jika halaman tidak muncul, pastikan Anda sudah login ke akun Google yang sesuai</span></div>
   <div class="welcome-section" id="welcomeSection">
     <div class="welcome-title">Selamat Datang di PIT Service Air</div>
     <div class="welcome-subtitle">Kelola reservasi, purchase request, dan data dengan mudah melalui dashboard terintegrasi</div>
   </div>
-
-  <!-- Dashboard Cards -->
   <div class="dashboard-cards" id="dashboardCards">
-    <div class="card" onclick="bukaCard('Reservasi', 'https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=0#gid=0')">
-      <div class="card-icon">
-        <i class="fa-solid fa-cart-shopping"></i>
-      </div>
-      <span class="card-title">Reservasi</span>
-      <div class="card-caption">Kelola pemesanan dan reservasi barang operasional</div>
-    </div>
-
-    <div class="card" onclick="bukaCard('PR ke SM', 'https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=872099485#gid=872099485')">
-      <div class="card-icon">
-        <i class="fa-solid fa-file-signature"></i>
-      </div>
-      <span class="card-title">PR ke SM</span>
-      <div class="card-caption">Buat dan kelola Purchase Request untuk pengajuan pembelian</div>
-    </div>
-
-    <div class="card" onclick="bukaCard('FPPK & PR', 'https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=550880208#gid=550880208')">
-      <div class="card-icon">
-        <i class="fa-solid fa-boxes-stacked"></i>
-      </div>
-      <span class="card-title">FPPK & PR</span>
-      <div class="card-caption">Form Permintaan & Pengeluaran Barang serta Purchase Request</div>
-    </div>
-
-    <div class="card" onclick="bukaCard('Database', 'https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?gid=0')">
-      <div class="card-icon database">
-        <i class="fa-solid fa-database"></i>
-      </div>
-      <span class="card-title">Database</span>
-      <div class="card-caption">Akses database lengkap untuk melihat dan mengelola data</div>
-    </div>
-
-    <div class="card" onclick="bukaCard('General', 'https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=1466667055#gid=1466667055')">
-      <div class="card-icon general">
-        <i class="fa-solid fa-file-lines"></i>
-      </div>
-      <span class="card-title">General</span>
-      <div class="card-caption">Periksa data Orderan yang sudah direservasi</div>
-    </div>
-
-    <div class="card" onclick="bukaCard('Reservasi Chemical', 'https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=1717739842#gid=1717739842')">
-      <div class="card-icon chemical">
-        <i class="fa-solid fa-flask"></i>
-      </div>
-      <span class="card-title">Reservasi Chemical</span>
-      <div class="card-caption">Data rekapan reservasi chemical open dan close</div>
-    </div>
-
-    <a href="https://erp.sap.pamapersada.net/sap/bc/ui2/flp?sap-client=300&sap-language=EN#Shell-home"
-       style="text-decoration:none; color:inherit;"
-       target="_blank"
-       rel="noopener noreferrer">
-      <div class="card">
-        <div class="card-icon">
-          <i class="fa-solid fa-pen"></i>
-        </div>
-        <span class="card-title">Creat Reservasi</span>
-        <div class="card-caption">Buat reservasi baru melalui SAP Fiori Launchpad</div>
-      </div>
-    </a>
+    <div class="card" onclick="bukaCard('Reservasi', 'https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=0#gid=0')"><div class="card-icon"><i class="fa-solid fa-cart-shopping"></i></div><span class="card-title">Reservasi</span><div class="card-caption">Kelola pemesanan dan reservasi barang operasional</div></div>
+    <div class="card" onclick="bukaCard('PR ke SM', 'https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=872099485#gid=872099485')"><div class="card-icon"><i class="fa-solid fa-file-signature"></i></div><span class="card-title">PR ke SM</span><div class="card-caption">Buat dan kelola Purchase Request untuk pengajuan pembelian</div></div>
+    <div class="card" onclick="bukaCard('FPPK & PR', 'https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=550880208#gid=550880208')"><div class="card-icon"><i class="fa-solid fa-boxes-stacked"></i></div><span class="card-title">FPPK & PR</span><div class="card-caption">Form Permintaan & Pengeluaran Barang serta Purchase Request</div></div>
+    <div class="card" onclick="bukaCard('Database', 'https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?gid=0')"><div class="card-icon database"><i class="fa-solid fa-database"></i></div><span class="card-title">Database</span><div class="card-caption">Akses database lengkap untuk melihat dan mengelola data</div></div>
+    <div class="card" onclick="bukaCard('General', 'https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=1466667055#gid=1466667055')"><div class="card-icon general"><i class="fa-solid fa-file-lines"></i></div><span class="card-title">General</span><div class="card-caption">Periksa data Orderan yang sudah direservasi</div></div>
+    <div class="card" onclick="bukaCard('Reservasi Chemical', 'https://docs.google.com/spreadsheets/d/1QQPlhPZ0FcCBwGV_jMqyn5uObDWKNFb4iOadEKAdCX4/edit?pli=1&gid=1717739842#gid=1717739842')"><div class="card-icon chemical"><i class="fa-solid fa-flask"></i></div><span class="card-title">Reservasi Chemical</span><div class="card-caption">Data rekapan reservasi chemical open dan close</div></div>
+    <a href="https://erp.sap.pamapersada.net/sap/bc/ui2/flp?sap-client=300&sap-language=EN#Shell-home" style="text-decoration:none; color:inherit;" target="_blank" rel="noopener noreferrer"><div class="card"><div class="card-icon"><i class="fa-solid fa-pen"></i></div><span class="card-title">Creat Reservasi</span><div class="card-caption">Buat reservasi baru melalui SAP Fiori Launchpad</div></div></a>
   </div>
-
-  <div class="loader" id="loader"></div>
+  <div class="loader" id="loader"><div class="spinner"></div><div class="loader-text">Memuat...</div></div>
   <iframe id="konten" title="Konten Dashboard"></iframe>
 </div>
-
-<!-- Footer -->
-<div class="footer">
-  <p><i class="fa-regular fa-copyright"></i> 2026 PIT Service Air — Sistem Manajemen Reservation</p>
-</div>
-
+<div class="footer"><p><i class="fa-regular fa-copyright"></i> 2026 PIT Service Air — Sistem Manajemen Reservation</p></div>
 <script>
 const frame = document.getElementById('konten');
 const loader = document.getElementById('loader');
@@ -585,88 +199,51 @@ const floatingHomeBtn = document.getElementById('floatingHomeBtn');
 const warningMessage = document.getElementById('warningMessage');
 const homeLink = document.getElementById('homeLink');
 const homeNav = document.querySelector('.nav-item[data-title="Dashboard"]');
-
+let loadStartTime = 0;
+const MIN_LOADING_MS = 1000;
+function showLoaderMin(){ loadStartTime = Date.now(); loader.style.display = 'flex'; }
+function hideLoaderMin(){ const sudahJalan = Date.now() - loadStartTime; const sisa = Math.max(0, MIN_LOADING_MS - sudahJalan); setTimeout(()=>{ loader.style.display = 'none'; }, sisa); }
 function autoHideWelcome() {
-  setTimeout(() => {
-    if (welcomeSection && !welcomeSection.classList.contains('hide')) {
-      welcomeSection.classList.add('hide');
-    }
-  }, 3000);
+  setTimeout(() => { if (welcomeSection && !welcomeSection.classList.contains('hide')) { welcomeSection.classList.add('hide'); } }, 3000);
 }
-
 function resetWelcome() {
   if (welcomeSection) {
     welcomeSection.classList.remove('hide');
     clearTimeout(window.welcomeTimeout);
-    window.welcomeTimeout = setTimeout(() => {
-      if (welcomeSection && !welcomeSection.classList.contains('hide')) {
-        welcomeSection.classList.add('hide');
-      }
-    }, 3000);
+    window.welcomeTimeout = setTimeout(() => { if (welcomeSection && !welcomeSection.classList.contains('hide')) { welcomeSection.classList.add('hide'); } }, 3000);
   }
 }
-
 function setDashboardMode(isDashboard) {
   if (isDashboard) {
-    // Di dashboard: sembunyikan nav atas, tampilkan home-link eksternal
     if (navMenu) navMenu.style.display = 'none';
     if (homeNav) homeNav.classList.add('hide-on-dashboard');
     if (homeLink) homeLink.classList.remove('hide-on-embed');
   } else {
-    // Di embed: tampilkan nav atas, sembunyikan home-link eksternal
     if (navMenu) navMenu.style.display = 'flex';
     if (homeNav) homeNav.classList.remove('hide-on-dashboard');
     if (homeLink) homeLink.classList.add('hide-on-embed');
   }
 }
-
 function handleNavClick(element, type) {
-  if (type === 'dashboard' || element.dataset.url === '') {
-    showDashboard();
-    return;
-  }
-
+  if (type === 'dashboard' || element.dataset.url === '') { showDashboard(); return; }
   const url = element.dataset.url;
   const title = element.dataset.title;
-
-  // Mode 'blank' → buka tab baru, tidak embed
-  if (type === 'blank') {
-    window.open(url, '_blank', 'noopener,noreferrer');
-    return;
-  }
-
+  if (type === 'blank') { window.open(url, '_blank', 'noopener,noreferrer'); return; }
   navItems.forEach(item => item.classList.remove('active'));
   element.classList.add('active');
-
   welcomeSection.style.display = 'none';
   dashboardCards.style.display = 'none';
   frame.style.display = 'block';
-
-  loader.style.display = 'block';
+  showLoaderMin();
   backBtn.style.display = 'flex';
   warningMessage.style.display = 'flex';
-
   setDashboardMode(false);
-
-  if (title === 'Database') {
-    mainHeader.style.display = 'none';
-    floatingHomeBtn.style.display = 'flex';
-  } else {
-    mainHeader.style.display = 'flex';
-    floatingHomeBtn.style.display = 'none';
-  }
-
-  setTimeout(() => {
-    frame.src = url;
-  }, 300);
-
-  frame.onload = function() {
-    loader.style.display = 'none';
-    warningMessage.style.display = 'none';
-  };
-
+  if (title === 'Database') { mainHeader.style.display = 'none'; floatingHomeBtn.style.display = 'flex'; }
+  else { mainHeader.style.display = 'flex'; floatingHomeBtn.style.display = 'none'; }
+  setTimeout(() => { frame.src = url; }, 300);
+  frame.onload = function() { hideLoaderMin(); warningMessage.style.display = 'none'; };
   frame.onerror = function() {
-    loader.style.display = 'none';
+    hideLoaderMin();
     warningMessage.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Gagal memuat halaman. Periksa akses Anda.';
     warningMessage.style.display = 'flex';
     warningMessage.style.background = '#fee2e2';
@@ -674,45 +251,26 @@ function handleNavClick(element, type) {
     warningMessage.style.color = '#991b1b';
   };
 }
-
 function bukaCard(judul, url) {
   welcomeSection.style.display = 'none';
   dashboardCards.style.display = 'none';
   frame.style.display = 'block';
-
   navItems.forEach(item => item.classList.remove('active'));
   navItems.forEach(item => {
-    if (item.dataset.title === judul ||
-        (judul === 'Reservasi Chemical' && item.dataset.title === 'Reservasi Chemical')) {
+    if (item.dataset.title === judul || (judul === 'Reservasi Chemical' && item.dataset.title === 'Reservasi Chemical')) {
       item.classList.add('active');
     }
   });
-
-  loader.style.display = 'block';
+  showLoaderMin();
   backBtn.style.display = 'flex';
   warningMessage.style.display = 'flex';
-
   setDashboardMode(false);
-
-  if (judul === 'Database') {
-    mainHeader.style.display = 'none';
-    floatingHomeBtn.style.display = 'flex';
-  } else {
-    mainHeader.style.display = 'flex';
-    floatingHomeBtn.style.display = 'none';
-  }
-
-  setTimeout(() => {
-    frame.src = url;
-  }, 300);
-
-  frame.onload = function() {
-    loader.style.display = 'none';
-    warningMessage.style.display = 'none';
-  };
-
+  if (judul === 'Database') { mainHeader.style.display = 'none'; floatingHomeBtn.style.display = 'flex'; }
+  else { mainHeader.style.display = 'flex'; floatingHomeBtn.style.display = 'none'; }
+  setTimeout(() => { frame.src = url; }, 300);
+  frame.onload = function() { hideLoaderMin(); warningMessage.style.display = 'none'; };
   frame.onerror = function() {
-    loader.style.display = 'none';
+    hideLoaderMin();
     warningMessage.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Gagal memuat halaman. Pastikan Anda memiliki akses.';
     warningMessage.style.display = 'flex';
     warningMessage.style.background = '#fee2e2';
@@ -720,63 +278,37 @@ function bukaCard(judul, url) {
     warningMessage.style.color = '#991b1b';
   };
 }
-
 function showDashboard() {
   welcomeSection.style.display = 'block';
   welcomeSection.classList.remove('hide');
   dashboardCards.style.display = 'grid';
   frame.style.display = 'none';
   warningMessage.style.display = 'none';
-
   navItems.forEach(item => item.classList.remove('active'));
   const homeItem = Array.from(navItems).find(item => item.dataset.title === 'Dashboard');
   if (homeItem) homeItem.classList.add('active');
-
   mainHeader.style.display = 'flex';
   floatingHomeBtn.style.display = 'none';
   backBtn.style.display = 'none';
-
   setDashboardMode(true);
-
   frame.src = 'about:blank';
   window.scrollTo(0, 0);
-
   clearTimeout(window.welcomeTimeout);
-  window.welcomeTimeout = setTimeout(() => {
-    if (welcomeSection && !welcomeSection.classList.contains('hide')) {
-      welcomeSection.classList.add('hide');
-    }
-  }, 3000);
+  window.welcomeTimeout = setTimeout(() => { if (welcomeSection && !welcomeSection.classList.contains('hide')) { welcomeSection.classList.add('hide'); } }, 3000);
 }
-
 function initCardEvents() {
   document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('touchstart', function() {
-      this.style.transform = 'scale(0.97)';
-    }, { passive: true });
-    card.addEventListener('touchend', function() {
-      this.style.transform = '';
-    }, { passive: true });
-    card.addEventListener('mousedown', function() {
-      this.style.transform = 'scale(0.97)';
-    });
-    card.addEventListener('mouseup', function() {
-      this.style.transform = '';
-    });
-    card.addEventListener('mouseleave', function() {
-      this.style.transform = '';
-    });
+    card.addEventListener('touchstart', function() { this.style.transform = 'scale(0.97)'; }, { passive: true });
+    card.addEventListener('touchend', function() { this.style.transform = ''; }, { passive: true });
+    card.addEventListener('mousedown', function() { this.style.transform = 'scale(0.97)'; });
+    card.addEventListener('mouseup', function() { this.style.transform = ''; });
+    card.addEventListener('mouseleave', function() { this.style.transform = ''; });
   });
 }
-
 window.addEventListener('DOMContentLoaded', function() {
   initCardEvents();
   showDashboard();
-
-  document.querySelectorAll('.card').forEach(card => {
-    card.addEventListener('contextmenu', e => e.preventDefault());
-  });
-
+  document.querySelectorAll('.card').forEach(card => { card.addEventListener('contextmenu', e => e.preventDefault()); });
   autoHideWelcome();
 });
 </script>
