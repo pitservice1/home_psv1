@@ -7,7 +7,6 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
-        /* ===== ROOT VARIABLES (konsisten tema korporat) ===== */
         :root {
             --primary: #1e3a8a;
             --primary-dark: #172e6e;
@@ -21,19 +20,20 @@
             --green: #16a34a;
             --red: #dc2626;
             --yellow: #ca8a04;
-
             --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
             --shadow-md: 0 4px 12px rgba(15, 23, 42, 0.12);
             --radius: 6px;
-            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-
+            --transition: all 0.22s cubic-bezier(0.4, 0, 0.2, 1);
             --header-height: 52px;
+            --bottom-nav-height: 60px;
+            --sidebar-width: 230px;
+            --sidebar-collapsed: 64px;
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         html, body {
-            height: 100%;
+            height: 100dvh;
             overflow: hidden;
             overscroll-behavior: none;
         }
@@ -43,388 +43,57 @@
             background: var(--bg);
             color: var(--text-main);
             -webkit-font-smoothing: antialiased;
-            -moz-osx-font-smoothing: grayscale;
-            height: 100vh;
+            height: 100dvh;
             overflow: hidden;
-            touch-action: pan-y pinch-zoom;
         }
 
-        /* ===== SHELL HEADER (BIRU KORPORAT) ===== */
-        .shell-header {
-            height: var(--header-height);
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 0 14px;
-            box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
-            position: relative;
-            z-index: 100;
-            flex-shrink: 0;
-            gap: 10px;
-        }
-
-        .header-left {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-width: 0;
-        }
-
-        .home-link {
-            width: 34px;
-            height: 34px;
-            border-radius: var(--radius);
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            color: #fff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-decoration: none;
-            font-size: 15px;
-            transition: var(--transition);
-            flex-shrink: 0;
-        }
-
-        .home-link:hover {
-            background: rgba(255, 255, 255, 0.28);
-            transform: translateY(-1px);
-        }
-
-        .back-button {
-            display: none;
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            color: #fff;
-            width: 34px;
-            height: 34px;
-            border-radius: var(--radius);
-            cursor: pointer;
-            font-size: 14px;
-            transition: var(--transition);
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .back-button:hover { background: rgba(255, 255, 255, 0.28); }
-        .back-button.visible { display: flex; }
-
-        .brand-wrapper {
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            min-width: 0;
-        }
-
-        .brand-wrapper .brand-icon {
-            width: 30px;
-            height: 30px;
-            border-radius: var(--radius);
-            background: rgba(255, 255, 255, 0.18);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 14px;
-            flex-shrink: 0;
-        }
-
-        .shell-header .app-title {
-            color: #fff;
-            font-size: 14px;
-            font-weight: 600;
-            letter-spacing: 0.2px;
-            white-space: nowrap;
-            overflow: hidden;
-            text-overflow: ellipsis;
-        }
-
-        /* ===== USER AREA ===== */
-        .user-area {
-            position: relative;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            flex-shrink: 0;
-        }
-
-        .user-avatar {
-            width: 34px;
-            height: 34px;
-            border-radius: var(--radius);
-            background: rgba(255, 255, 255, 0.18);
-            border: 1px solid rgba(255, 255, 255, 0.28);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #fff;
-            font-size: 15px;
-            cursor: pointer;
-            transition: var(--transition);
-        }
-
-        .user-avatar:hover { background: rgba(255, 255, 255, 0.3); }
-
-        /* ===== DROPDOWN ===== */
-        .user-dropdown {
-            position: absolute;
-            top: calc(100% + 8px);
-            right: 0;
-            background: #fff;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow-md);
-            min-width: 200px;
-            padding: 6px 0;
-            opacity: 0;
-            visibility: hidden;
-            transform: translateY(-8px) scale(0.96);
-            transition: var(--transition);
-            transform-origin: top right;
-            border: 1px solid var(--border);
-            z-index: 200;
-        }
-
-        .user-dropdown.show {
-            opacity: 1;
-            visibility: visible;
-            transform: translateY(0) scale(1);
-        }
-
-        .dropdown-header {
-            padding: 10px 16px 8px;
-            border-bottom: 1px solid #f1f5f9;
-            margin-bottom: 4px;
-        }
-
-        .dropdown-name {
-            font-weight: 600;
-            font-size: 13px;
-            color: var(--text-main);
-        }
-
-        .dropdown-role {
-            font-size: 11px;
-            color: var(--text-sub);
-        }
-
-        .dropdown-item {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            padding: 9px 16px;
-            cursor: pointer;
-            transition: var(--transition);
-            color: var(--text-main);
-            font-size: 13px;
-            border: none;
-            background: none;
-            width: 100%;
-            font-family: inherit;
-            text-align: left;
-        }
-
-        .dropdown-item:hover {
-            background: var(--primary-soft);
-            color: var(--primary);
-        }
-
-        .dropdown-item i { width: 18px; text-align: center; font-size: 13px; color: var(--text-sub); }
-        .dropdown-item:hover i { color: var(--primary); }
-
-        .dropdown-item.danger:hover { background: #fef2f2; color: var(--red); }
-        .dropdown-item.danger:hover i { color: var(--red); }
-
-        .dropdown-divider { height: 1px; background: #f1f5f9; margin: 4px 12px; }
-
-        /* ===== LOGIN SCREEN (KORPORAT ANIMASI) ===== */
+        /* ===== LOGIN SCREEN ===== */
         .login-screen {
             display: flex;
             align-items: center;
             justify-content: center;
-            min-height: 100vh;
+            min-height: 100dvh;
             padding: 20px;
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%);
+            background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #2563eb 100%);
         }
 
-        /* Animated background shapes */
-        .login-bg-shapes {
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-            z-index: 0;
-            pointer-events: none;
-        }
-
-        .login-bg-shapes .shape {
-            position: absolute;
-            border-radius: 50%;
-            background: rgba(255, 255, 255, 0.06);
-            animation: floatShape 18s ease-in-out infinite;
-            filter: blur(2px);
-        }
-
-        .login-bg-shapes .shape:nth-child(1) {
-            width: 320px; height: 320px;
-            top: -80px; left: -80px;
-            animation-delay: 0s;
-        }
-        .login-bg-shapes .shape:nth-child(2) {
-            width: 220px; height: 220px;
-            bottom: -60px; right: -60px;
-            animation-delay: -6s;
-            background: rgba(37, 99, 235, 0.18);
-        }
-        .login-bg-shapes .shape:nth-child(3) {
-            width: 160px; height: 160px;
-            top: 40%; right: 8%;
-            animation-delay: -12s;
-            background: rgba(255, 255, 255, 0.04);
-        }
-        .login-bg-shapes .shape:nth-child(4) {
-            width: 280px; height: 280px;
-            bottom: 10%; left: 5%;
-            animation-delay: -3s;
-            background: rgba(37, 99, 235, 0.12);
-        }
-
-        @keyframes floatShape {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            33% { transform: translate(30px, -30px) scale(1.08); }
-            66% { transform: translate(-20px, 20px) scale(0.95); }
-        }
-
-        /* Grid overlay pattern */
-        .login-screen::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
-            background-size: 40px 40px;
-            z-index: 0;
-            pointer-events: none;
-            animation: gridShift 30s linear infinite;
-        }
-
-        @keyframes gridShift {
-            from { transform: translate(0, 0); }
-            to { transform: translate(40px, 40px); }
-        }
-
-        .login-container {
-            width: 100%;
-            max-width: 420px;
-            position: relative;
-            z-index: 2;
-            animation: cardEnter 0.7s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-
-        @keyframes cardEnter {
-            from { opacity: 0; transform: translateY(30px) scale(0.96); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
-        }
+        .login-container { width: 100%; max-width: 420px; }
 
         .login-card {
-            background: rgba(255, 255, 255, 0.98);
+            background: #fff;
             border-radius: 10px;
-            padding: 36px 30px 28px;
-            box-shadow:
-                0 24px 60px -12px rgba(0, 0, 0, 0.4),
-                0 0 0 1px rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(255, 255, 255, 0.15);
-            position: relative;
-            overflow: hidden;
+            padding: 34px 28px 26px;
+            box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.35);
+            border-top: 4px solid var(--primary-light);
         }
 
-        /* Top accent bar */
-        .login-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-light) 50%, var(--primary) 100%);
-            background-size: 200% 100%;
-            animation: shimmer 3s linear infinite;
-        }
-
-        @keyframes shimmer {
-            from { background-position: 200% 0; }
-            to { background-position: -200% 0; }
-        }
-
-        .login-header {
-            text-align: center;
-            margin-bottom: 28px;
-        }
+        .login-header { text-align: center; margin-bottom: 24px; }
 
         .login-header .icon-wrapper {
-            width: 68px;
-            height: 68px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
             border-radius: 14px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 18px;
-            font-size: 30px;
+            margin: 0 auto 14px;
+            font-size: 28px;
             color: #fff;
-            box-shadow: 0 8px 20px -4px rgba(30, 58, 138, 0.45);
-            animation: iconPulse 2.5s ease-in-out infinite;
-            position: relative;
         }
 
-        .login-header .icon-wrapper::after {
-            content: '';
-            position: absolute;
-            inset: -6px;
-            border-radius: 18px;
-            border: 2px solid rgba(30, 58, 138, 0.15);
-            animation: iconRing 2.5s ease-out infinite;
-        }
-
-        @keyframes iconPulse {
-            0%, 100% { transform: scale(1); box-shadow: 0 8px 20px -4px rgba(30, 58, 138, 0.45); }
-            50% { transform: scale(1.03); box-shadow: 0 12px 28px -4px rgba(30, 58, 138, 0.55); }
-        }
-
-        @keyframes iconRing {
-            0% { transform: scale(1); opacity: 0.6; }
-            100% { transform: scale(1.35); opacity: 0; }
-        }
-
-        .login-header h1 {
-            font-size: 22px;
-            font-weight: 700;
-            color: var(--text-main);
-            letter-spacing: -0.3px;
-        }
-
+        .login-header h1 { font-size: 21px; font-weight: 700; }
         .login-header .brand-sub {
             font-size: 11px;
-            font-weight: 600;
+            font-weight: 700;
             color: var(--primary);
             text-transform: uppercase;
-            letter-spacing: 1.5px;
-            margin-top: 6px;
-        }
-
-        .login-header p {
-            color: var(--text-sub);
-            font-size: 13px;
+            letter-spacing: 1.4px;
             margin-top: 4px;
         }
+        .login-header p { color: var(--text-sub); font-size: 13px; margin-top: 4px; }
 
-        /* Form */
-        .form-group { margin-bottom: 18px; }
-
+        .form-group { margin-bottom: 16px; }
         .form-group label {
             display: block;
             font-size: 11px;
@@ -432,19 +101,15 @@
             color: var(--text-sub);
             margin-bottom: 6px;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
         }
 
         .input-wrapper { position: relative; }
-
         .input-wrapper .input-icon {
             position: absolute;
             left: 13px;
             top: 50%;
             transform: translateY(-50%);
             color: var(--text-muted);
-            font-size: 14px;
-            transition: color 0.2s;
         }
 
         .input-wrapper input {
@@ -454,23 +119,17 @@
             border: 1.5px solid var(--border);
             border-radius: var(--radius);
             outline: none;
-            transition: var(--transition);
             background: #f8fafc;
             font-family: inherit;
-            color: var(--text-main);
         }
 
         .input-wrapper input:focus {
             border-color: var(--primary-light);
             background: #fff;
-            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
         }
 
-        .input-wrapper input:focus ~ .input-icon { color: var(--primary); }
-
-        .input-wrapper input::placeholder { color: #b0b8c4; }
-
-        .input-wrapper .password-toggle {
+        .password-toggle {
             position: absolute;
             right: 10px;
             top: 50%;
@@ -479,145 +138,156 @@
             border: none;
             color: var(--text-muted);
             cursor: pointer;
-            font-size: 15px;
             padding: 6px;
-            border-radius: 4px;
-            transition: var(--transition);
-        }
-
-        .input-wrapper .password-toggle:hover {
-            color: var(--primary);
-            background: var(--primary-soft);
         }
 
         .login-btn {
             width: 100%;
-            padding: 13px;
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-            background-size: 200% 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
             border: none;
             border-radius: var(--radius);
             color: #fff;
             font-size: 14px;
             font-weight: 600;
             cursor: pointer;
-            transition: var(--transition);
             font-family: inherit;
-            position: relative;
-            overflow: hidden;
-            letter-spacing: 0.3px;
         }
 
-        .login-btn:hover {
-            background-position: 100% 0;
-            transform: translateY(-2px);
-            box-shadow: 0 8px 20px -4px rgba(30, 58, 138, 0.5);
-        }
-
-        .login-btn:active { transform: translateY(0); }
-
-        .login-btn:disabled {
-            opacity: 0.75;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
-
-        .login-btn .spinner {
-            display: inline-block;
-            width: 15px;
-            height: 15px;
-            border: 2px solid rgba(255, 255, 255, 0.3);
-            border-top-color: #fff;
-            border-radius: 50%;
-            animation: spin 0.6s linear infinite;
-            margin-right: 8px;
-            vertical-align: middle;
-        }
-
-        @keyframes spin { to { transform: rotate(360deg); } }
+        .login-btn:disabled { opacity: 0.7; cursor: not-allowed; }
 
         .message {
-            margin-top: 14px;
-            padding: 10px 14px;
+            margin-top: 12px;
+            padding: 10px 12px;
             border-radius: var(--radius);
             font-size: 12px;
             font-weight: 500;
             display: none;
-            animation: shakeIn 0.4s ease;
         }
-
-        @keyframes shakeIn {
-            0%, 100% { transform: translateX(0); }
-            25% { transform: translateX(-6px); }
-            75% { transform: translateX(6px); }
-        }
-
-        .message.error {
-            display: block;
-            background: #fef2f2;
-            color: var(--red);
-            border: 1px solid #fecaca;
-        }
-
-        .message.success {
-            display: block;
-            background: #f0fdf4;
-            color: var(--green);
-            border: 1px solid #bbf7d0;
-        }
+        .message.error { display: block; background: #fef2f2; color: var(--red); border: 1px solid #fecaca; }
+        .message.success { display: block; background: #f0fdf4; color: var(--green); border: 1px solid #bbf7d0; }
 
         .login-footer {
             text-align: center;
-            margin-top: 22px;
+            margin-top: 18px;
             font-size: 11px;
             color: var(--text-muted);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 6px;
         }
 
-        .login-footer i { color: var(--primary-light); }
-
-        /* ===== DASHBOARD ===== */
+        /* ===== DASHBOARD SHELL ===== */
         .dashboard-screen {
             display: none;
-            height: 100vh;
+            height: 100dvh;
             flex-direction: column;
             background: var(--bg);
             overflow: hidden;
         }
 
-        .shell-content {
-            flex: 1;
+        .shell-header {
+            height: var(--header-height);
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
             display: flex;
-            overflow: hidden;
-            min-height: 0;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            color: #fff;
+            flex-shrink: 0;
+            z-index: 100;
+            gap: 8px;
         }
 
-        /* ===== NAVIGATION ===== */
+        .header-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+
+        .icon-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: var(--radius);
+            background: rgba(255, 255, 255, 0.16);
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            color: #fff;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .icon-btn:hover { background: rgba(255, 255, 255, 0.28); }
+        .back-button { display: none; }
+        .back-button.visible { display: inline-flex; }
+
+        .app-title { font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sync-badge {
+            font-size: 11px;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 3px 8px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .user-area { position: relative; }
+        .user-dropdown {
+            position: absolute;
+            top: calc(100% + 8px);
+            right: 0;
+            background: #fff;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow-md);
+            min-width: 200px;
+            padding: 6px 0;
+            display: none;
+            border: 1px solid var(--border);
+            z-index: 200;
+            color: var(--text-main);
+        }
+        .user-dropdown.show { display: block; }
+        .dropdown-header { padding: 8px 14px; border-bottom: 1px solid #f1f5f9; }
+        .dropdown-name { font-weight: 600; font-size: 13px; }
+        .dropdown-role { font-size: 11px; color: var(--text-sub); }
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 14px;
+            width: 100%;
+            border: none;
+            background: none;
+            text-align: left;
+            cursor: pointer;
+            font-size: 13px;
+            font-family: inherit;
+            color: var(--text-main);
+        }
+        .dropdown-item:hover { background: var(--primary-soft); color: var(--primary); }
+        .dropdown-item.danger:hover { background: #fef2f2; color: var(--red); }
+
+        .shell-content { flex: 1; display: flex; overflow: hidden; min-height: 0; }
+
+        /* ===== SIDEBAR ===== */
         .nav-side {
-            width: 230px;
+            width: var(--sidebar-width);
             background: #fff;
             border-right: 1px solid var(--border);
             padding: 8px 0;
             overflow-y: auto;
             flex-shrink: 0;
-            transition: var(--transition);
+            transition: width var(--transition);
         }
 
-        .nav-side::-webkit-scrollbar { width: 4px; }
-        .nav-side::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 2px; }
+        .nav-side.collapsed { width: var(--sidebar-collapsed); }
+        .nav-side.collapsed .nav-section-title,
+        .nav-side.collapsed .nav-item span,
+        .nav-side.collapsed .nav-item .badge { display: none; }
+        .nav-side.collapsed .nav-item { justify-content: center; }
 
         .nav-section { padding: 4px 10px; }
-
         .nav-section-title {
             font-size: 10px;
             font-weight: 700;
             color: var(--text-muted);
             text-transform: uppercase;
-            letter-spacing: 0.6px;
             padding: 8px 12px 6px;
         }
 
@@ -628,38 +298,18 @@
             padding: 9px 12px;
             border-radius: var(--radius);
             cursor: pointer;
-            transition: var(--transition);
             color: var(--text-main);
-            text-decoration: none;
             font-size: 13px;
             font-weight: 500;
             margin: 1px 0;
             position: relative;
         }
 
-        .nav-item:hover {
-            background: var(--primary-soft);
-            color: var(--primary);
-        }
-
-        .nav-item.active {
+        .nav-item:hover, .nav-item.active {
             background: var(--primary-soft);
             color: var(--primary);
             font-weight: 600;
         }
-
-        .nav-item.active::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 20%;
-            height: 60%;
-            width: 3px;
-            background: var(--primary);
-            border-radius: 0 2px 2px 0;
-        }
-
-        .nav-item i { width: 20px; text-align: center; font-size: 14px; flex-shrink: 0; }
 
         .nav-item .badge {
             margin-left: auto;
@@ -669,84 +319,42 @@
             font-weight: 700;
             padding: 1px 7px;
             border-radius: 12px;
-            line-height: 1.4;
         }
-
         .nav-item .badge.orange { background: var(--yellow); }
 
         /* ===== MAIN CONTENT ===== */
-        .main-content {
-            flex: 1;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            background: var(--bg);
-            min-width: 0;
-        }
+        .main-content { flex: 1; display: flex; flex-direction: column; overflow: hidden; min-width: 0; }
 
-        /* ===== TOOLBAR ===== */
         .toolbar {
-            height: 46px;
+            height: 44px;
             background: #fff;
             border-bottom: 1px solid var(--border);
             display: flex;
             align-items: center;
-            padding: 0 14px;
-            gap: 12px;
+            padding: 0 12px;
+            gap: 10px;
             flex-shrink: 0;
         }
 
-        .toolbar .breadcrumb {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-            font-size: 12px;
-            color: var(--text-sub);
-        }
-
-        .toolbar .breadcrumb .current {
-            color: var(--text-main);
-            font-weight: 600;
-        }
-
-        .toolbar .breadcrumb i { font-size: 11px; color: var(--primary); }
+        .breadcrumb { display: flex; align-items: center; gap: 6px; font-size: 12px; color: var(--text-sub); }
+        .breadcrumb .current { color: var(--text-main); font-weight: 600; }
 
         .toolbar .actions { margin-left: auto; display: flex; gap: 6px; }
-
         .toolbar .actions button {
-            padding: 6px 12px;
+            padding: 5px 10px;
             border: 1px solid var(--border);
             background: #fff;
             border-radius: var(--radius);
             font-size: 12px;
             font-weight: 500;
-            color: var(--text-main);
             cursor: pointer;
-            transition: var(--transition);
             font-family: inherit;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 5px;
         }
+        .toolbar .actions button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
 
-        .toolbar .actions button:hover {
-            background: var(--primary-soft);
-            border-color: var(--primary-light);
-            color: var(--primary);
-        }
-
-        .toolbar .actions button.primary {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-        }
-
-        .toolbar .actions button.primary:hover {
-            background: var(--primary-dark);
-            border-color: var(--primary-dark);
-        }
-
-        /* ===== CONTENT AREA ===== */
         .content-area {
             flex: 1;
             padding: 12px;
@@ -756,71 +364,46 @@
             min-height: 0;
         }
 
-        /* ===== TILES ===== */
         .tile-container {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
             gap: 10px;
-            margin-bottom: 12px;
-            flex-shrink: 0;
+            overflow-y: auto;
         }
 
         .tile {
             background: #fff;
             border-radius: var(--radius);
-            padding: 16px 14px;
+            padding: 15px 14px;
             cursor: pointer;
-            transition: var(--transition);
             border: 1px solid var(--border);
-            position: relative;
-            overflow: hidden;
             box-shadow: var(--shadow-sm);
+            transition: var(--transition);
         }
-
-        .tile:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
-            border-color: var(--primary-light);
-        }
-
-        .tile:active { transform: scale(0.97); }
+        .tile:hover { transform: translateY(-2px); border-color: var(--primary-light); }
 
         .tile .tile-icon {
-            width: 40px;
-            height: 40px;
+            width: 38px;
+            height: 38px;
             border-radius: var(--radius);
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 17px;
+            font-size: 16px;
             margin-bottom: 10px;
             color: #fff;
         }
+        .tile-icon.blue { background: linear-gradient(135deg, var(--primary), var(--primary-light)); }
+        .tile-icon.green { background: linear-gradient(135deg, #16a34a, #15803d); }
+        .tile-icon.orange { background: linear-gradient(135deg, #f59e0b, #d97706); }
+        .tile-icon.red { background: linear-gradient(135deg, #dc2626, #b91c1c); }
+        .tile-icon.purple { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
+        .tile-icon.teal { background: linear-gradient(135deg, #0d9488, #0f766e); }
 
-        .tile .tile-icon.blue { background: linear-gradient(135deg, var(--primary), var(--primary-light)); }
-        .tile .tile-icon.green { background: linear-gradient(135deg, #16a34a, #15803d); }
-        .tile .tile-icon.orange { background: linear-gradient(135deg, #f59e0b, #d97706); }
-        .tile .tile-icon.purple { background: linear-gradient(135deg, #7c3aed, #6d28d9); }
-        .tile .tile-icon.teal { background: linear-gradient(135deg, #0d9488, #0f766e); }
-        .tile .tile-icon.red { background: linear-gradient(135deg, #dc2626, #b91c1c); }
-
-        .tile .tile-title {
-            font-size: 13px;
-            font-weight: 600;
-            color: var(--text-main);
-            margin-bottom: 2px;
-        }
-
+        .tile .tile-title { font-size: 13px; font-weight: 600; }
         .tile .tile-subtitle { font-size: 11px; color: var(--text-sub); }
+        .tile .tile-count { font-size: 20px; font-weight: 700; color: var(--primary); margin-top: 6px; min-height: 24px; }
 
-        .tile .tile-count {
-            font-size: 20px;
-            font-weight: 700;
-            color: var(--primary);
-            margin-top: 6px;
-        }
-
-        /* ===== IFRAME ===== */
         .iframe-wrapper {
             flex: 1;
             background: #fff;
@@ -831,58 +414,43 @@
             min-height: 0;
             display: none;
         }
-
         .iframe-wrapper.active { display: block; }
+        .iframe-wrapper iframe { width: 100%; height: 100%; border: none; position: absolute; inset: 0; }
 
-        .iframe-wrapper iframe {
-            width: 100% !important;
-            height: 100% !important;
-            border: none;
-            display: block;
+        .iframe-loading {
             position: absolute;
             inset: 0;
-        }
-
-        .iframe-wrapper .iframe-loading {
-            position: absolute;
-            inset: 0;
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.94);
             display: none;
             align-items: center;
             justify-content: center;
             flex-direction: column;
-            gap: 14px;
+            gap: 10px;
             z-index: 10;
         }
+        .iframe-loading.active { display: flex; }
 
-        .iframe-wrapper .iframe-loading.active { display: flex; }
-
-        .iframe-wrapper .iframe-loading .spinner-large {
-            width: 34px;
-            height: 34px;
+        .spinner-large {
+            width: 32px;
+            height: 32px;
             border: 3px solid #e2e8f0;
             border-top-color: var(--primary);
             border-radius: 50%;
             animation: spin 0.8s linear infinite;
         }
+        @keyframes spin { to { transform: rotate(360deg); } }
 
-        .iframe-wrapper .iframe-loading p { font-size: 12px; color: var(--text-sub); }
+        /* ===== BOTTOM NAV (MOBILE) ===== */
+        .bottom-nav { display: none; }
 
-        /* ===== MOBILE MENU ===== */
-        .mobile-menu-toggle {
+        .nav-overlay {
             display: none;
-            background: rgba(255, 255, 255, 0.15);
-            border: 1px solid rgba(255, 255, 255, 0.25);
-            color: #fff;
-            font-size: 15px;
-            cursor: pointer;
-            width: 34px;
-            height: 34px;
-            border-radius: var(--radius);
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.45);
+            z-index: 140;
         }
+        .nav-overlay.show { display: block; }
 
         /* ===== MODAL ===== */
         .modal-overlay {
@@ -893,132 +461,31 @@
             align-items: center;
             justify-content: center;
             z-index: 1000;
-            backdrop-filter: blur(4px);
-            animation: fadeIn 0.2s ease;
             padding: 16px;
         }
-
         .modal-overlay.show { display: flex; }
-
-        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
-
         .modal-box {
             background: #fff;
             border-radius: var(--radius);
-            padding: 28px;
-            max-width: 420px;
+            padding: 24px;
+            max-width: 400px;
             width: 100%;
-            box-shadow: 0 16px 48px rgba(15, 23, 42, 0.2);
-            animation: slideUp 0.3s ease;
+            text-align: center;
         }
-
-        @keyframes slideUp {
-            from { transform: translateY(20px); opacity: 0; }
-            to { transform: translateY(0); opacity: 1; }
-        }
-
-        .modal-box .modal-icon {
-            width: 52px;
-            height: 52px;
+        .modal-box h3 { margin-bottom: 8px; font-size: 17px; }
+        .modal-box p { color: var(--text-sub); font-size: 13px; margin-bottom: 18px; }
+        .modal-actions { display: flex; gap: 10px; justify-content: center; }
+        .modal-actions button {
+            padding: 9px 18px;
             border-radius: var(--radius);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 14px;
-            font-size: 22px;
-            color: #fff;
-        }
-
-        .modal-box .modal-icon.warning { background: linear-gradient(135deg, #f59e0b, #d97706); }
-        .modal-box .modal-icon.info { background: linear-gradient(135deg, var(--primary), var(--primary-light)); }
-
-        .modal-box h3 {
-            text-align: center;
-            margin-bottom: 8px;
-            font-size: 17px;
-            color: var(--text-main);
-        }
-
-        .modal-box p {
-            text-align: center;
-            color: var(--text-sub);
-            font-size: 13px;
-            line-height: 1.5;
-            margin-bottom: 22px;
-        }
-
-        .modal-box .modal-actions {
-            display: flex;
-            gap: 10px;
-            justify-content: center;
-        }
-
-        .modal-box .modal-actions button {
-            padding: 9px 22px;
             border: 1px solid var(--border);
-            border-radius: var(--radius);
-            font-size: 13px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: var(--transition);
-            font-family: inherit;
             background: #fff;
-            color: var(--text-main);
+            cursor: pointer;
+            font-weight: 600;
+            font-family: inherit;
         }
-
-        .modal-box .modal-actions button:hover { background: var(--bg); }
-
-        .modal-box .modal-actions button.primary {
-            background: var(--primary);
-            color: #fff;
-            border-color: var(--primary);
-        }
-
-        .modal-box .modal-actions button.primary:hover { background: var(--primary-dark); }
-
-        .modal-box .modal-actions button.danger {
-            background: var(--red);
-            color: #fff;
-            border-color: var(--red);
-        }
-
-        .modal-box .modal-actions button.danger:hover { background: #b91c1c; }
-
-        .welcome-modal .modal-icon {
-            background: linear-gradient(135deg, var(--primary), var(--primary-light));
-        }
-
-        /* ===== SCROLLBAR ===== */
-        ::-webkit-scrollbar { width: 5px; height: 5px; }
-        ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
-        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
-
-        /* ===== NAV OVERLAY MOBILE ===== */
-        .nav-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.4);
-            z-index: 140;
-        }
-        .nav-overlay.show { display: block; }
-
-        /* ===== RESPONSIVE ===== */
-        @media (max-width: 1024px) {
-            .nav-side { width: 60px; }
-            .nav-side .nav-item span { display: none; }
-            .nav-side .nav-item { justify-content: center; padding: 10px; }
-            .nav-side .nav-item i { font-size: 17px; width: auto; }
-            .nav-side .nav-item .badge {
-                position: absolute;
-                top: -2px;
-                right: -2px;
-                font-size: 8px;
-                padding: 1px 5px;
-            }
-            .nav-section-title { display: none; }
-        }
+        .modal-actions button.primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .modal-actions button.danger { background: var(--red); color: #fff; border-color: var(--red); }
 
         @media (max-width: 768px) {
             .nav-side {
@@ -1026,217 +493,138 @@
                 position: fixed;
                 left: 0;
                 top: var(--header-height);
-                height: calc(100vh - var(--header-height));
-                width: 270px;
+                height: calc(100dvh - var(--header-height) - var(--bottom-nav-height));
+                width: 260px;
                 z-index: 150;
-                box-shadow: 2px 0 12px rgba(15,23,42,0.15);
-                border-right: none;
             }
             .nav-side.show { display: block; }
-            .nav-side .nav-item span { display: inline; }
-            .nav-side .nav-item { justify-content: flex-start; padding: 9px 14px; }
-            .nav-side .nav-item i { font-size: 14px; width: 20px; }
-            .nav-section-title { display: block; }
-
-            .mobile-menu-toggle { display: flex !important; }
-
-            .tile-container {
-                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-                gap: 8px;
-            }
-
-            .shell-header .app-title { font-size: 13px; }
-            .brand-wrapper .brand-icon { display: none; }
-
-            .toolbar {
-                padding: 0 10px;
-                flex-wrap: wrap;
-                height: auto;
-                min-height: 44px;
-                gap: 6px;
-            }
+            .sync-badge { display: none; }
             .toolbar .actions button span { display: none; }
 
-            .login-card { padding: 28px 22px; }
-            .content-area { padding: 8px; }
-        }
+            .content-area { padding: 0; }
+            .tile-container { grid-template-columns: repeat(2, 1fr); gap: 8px; padding: 10px; }
+            .iframe-wrapper, .iframe-wrapper iframe { border-radius: 0; border: none; }
 
-        @media (max-width: 480px) {
-            .tile-container {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 8px;
+            .bottom-nav {
+                display: grid;
+                grid-template-columns: repeat(5, 1fr);
+                height: var(--bottom-nav-height);
+                background: #fff;
+                border-top: 1px solid var(--border);
+                flex-shrink: 0;
+                z-index: 120;
             }
-            .tile { padding: 14px 10px; }
-            .tile .tile-icon { width: 34px; height: 34px; font-size: 15px; }
-            .tile .tile-title { font-size: 12px; }
-            .tile .tile-count { font-size: 17px; }
-            .shell-header { padding: 0 10px; }
-            .login-header h1 { font-size: 19px; }
-            .login-header .icon-wrapper { width: 60px; height: 60px; font-size: 26px; }
+            .bottom-nav button {
+                border: none;
+                background: none;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 3px;
+                font-size: 10px;
+                font-weight: 600;
+                color: var(--text-sub);
+                cursor: pointer;
+                font-family: inherit;
+            }
+            .bottom-nav button.active { color: var(--primary); }
+            .bottom-nav button i { font-size: 16px; }
         }
     </style>
 </head>
 <body>
 
-    <!-- ===== LOGIN SCREEN (KORPORAT ANIMASI) ===== -->
+    <!-- LOGIN -->
     <div class="login-screen" id="loginScreen">
-        <div class="login-bg-shapes">
-            <div class="shape"></div>
-            <div class="shape"></div>
-            <div class="shape"></div>
-            <div class="shape"></div>
-        </div>
-
         <div class="login-container">
             <div class="login-card">
                 <div class="login-header">
-                    <div class="icon-wrapper">
-                        <i class="fas fa-warehouse"></i>
-                    </div>
+                    <div class="icon-wrapper"><i class="fas fa-warehouse"></i></div>
                     <h1>PSV1 Gudang</h1>
                     <div class="brand-sub">Enterprise Inventory System</div>
                     <p>Sistem Manajemen Inventory</p>
                 </div>
-
                 <form id="loginForm">
                     <div class="form-group">
                         <label for="password">Password Sistem</label>
                         <div class="input-wrapper">
                             <span class="input-icon"><i class="fas fa-lock"></i></span>
                             <input type="password" id="password" placeholder="Masukkan password" required autocomplete="off">
-                            <button type="button" class="password-toggle" id="passwordToggle">
-                                <i class="fas fa-eye"></i>
-                            </button>
+                            <button type="button" class="password-toggle" id="passwordToggle"><i class="fas fa-eye"></i></button>
                         </div>
                     </div>
                     <button type="submit" class="login-btn" id="loginBtn">
                         <span id="loginText"><i class="fas fa-sign-in-alt" style="margin-right:8px;"></i>Masuk</span>
                     </button>
                 </form>
-
                 <div class="message" id="message"></div>
-
-                <div class="login-footer">
-                    <i class="fas fa-shield-alt"></i> Protected by MSA Security
-                </div>
+                <div class="login-footer"><i class="fas fa-shield-alt"></i> Protected by MSA Security</div>
             </div>
         </div>
     </div>
 
-    <!-- ===== DASHBOARD ===== -->
+    <!-- DASHBOARD -->
     <div class="dashboard-screen" id="dashboardScreen">
-
-        <!-- Shell Header -->
         <header class="shell-header">
             <div class="header-left">
-                <a href="https://pitservice1.github.io/home_psv1/" class="home-link" title="Halaman Utama">
-                    <i class="fas fa-home"></i>
-                </a>
-                <button class="back-button" id="backButton" title="Kembali ke Dashboard">
-                    <i class="fas fa-arrow-left"></i>
-                </button>
-                <button class="mobile-menu-toggle" id="mobileMenuToggle">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <div class="brand-wrapper">
-                    <div class="brand-icon"><i class="fas fa-warehouse"></i></div>
-                    <div class="app-title">PSV1 Gudang</div>
-                </div>
+                <button class="icon-btn" id="sidebarToggleBtn" title="Toggle Sidebar"><i class="fas fa-bars"></i></button>
+                <button class="icon-btn back-button" id="backButton" title="Kembali ke Dashboard"><i class="fas fa-arrow-left"></i></button>
+                <a href="https://pitservice1.github.io/home_psv1/" class="icon-btn" title="Halaman Utama"><i class="fas fa-home"></i></a>
+                <div class="app-title">PSV1 Gudang</div>
             </div>
-            <div class="user-area" id="userArea">
-                <div class="user-avatar" id="userAvatar">
-                    <i class="fas fa-user"></i>
-                </div>
-                <div class="user-dropdown" id="userDropdown">
-                    <div class="dropdown-header">
-                        <div class="dropdown-name" id="dropdownName">Operator</div>
-                        <div class="dropdown-role">Administrator</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+                <span class="sync-badge" id="syncBadge">Sync: --:--</span>
+                <div class="user-area" id="userArea">
+                    <button class="icon-btn" id="userAvatar"><i class="fas fa-user"></i></button>
+                    <div class="user-dropdown" id="userDropdown">
+                        <div class="dropdown-header">
+                            <div class="dropdown-name" id="dropdownName">Operator</div>
+                            <div class="dropdown-role">Administrator</div>
+                        </div>
+                        <button class="dropdown-item" id="dropdownDatabase"><i class="fas fa-database"></i><span>Database</span></button>
+                        <button class="dropdown-item danger" id="dropdownLogout"><i class="fas fa-sign-out-alt"></i><span>Logout</span></button>
                     </div>
-                    <div class="dropdown-divider"></div>
-                    <button class="dropdown-item" id="dropdownDatabase">
-                        <i class="fas fa-database"></i>
-                        <span>Database</span>
-                    </button>
-                    <button class="dropdown-item danger" id="dropdownLogout">
-                        <i class="fas fa-sign-out-alt"></i>
-                        <span>Logout</span>
-                    </button>
                 </div>
             </div>
         </header>
 
-        <!-- Shell Content -->
         <div class="shell-content">
             <nav class="nav-side" id="navSide">
                 <div class="nav-section">
                     <div class="nav-section-title">Menu Utama</div>
-                    <div class="nav-item active" data-page="dashboard" data-title="Dashboard">
-                        <i class="fas fa-th-large"></i>
-                        <span>Dashboard</span>
-                    </div>
-                    <div class="nav-item" data-page="keluar" data-title="Transaksi">
-                        <i class="fas fa-exchange-alt"></i>
-                        <span>Transaksi</span>
-                        <span class="badge"></span>
-                    </div>
-                    <div class="nav-item" data-page="daftarbarang" data-title="Data Barang">
-                        <i class="fas fa-boxes"></i>
-                        <span>Data Barang</span>
-                    </div>
-                    <div class="nav-item" data-page="masuk" data-title="Input Barang Masuk">
-                        <i class="fas fa-truck-loading"></i>
-                        <span>Barang Masuk</span>
-                    </div>
-                    <div class="nav-item" data-page="registrasi" data-title="Registrasi Barang">
-                        <i class="fas fa-plus-circle"></i>
-                        <span>Registrasi</span>
-                    </div>
+                    <div class="nav-item active" data-page="dashboard" data-title="Dashboard"><i class="fas fa-th-large"></i><span>Dashboard</span></div>
+                    <div class="nav-item" data-page="keluar" data-title="Transaksi"><i class="fas fa-exchange-alt"></i><span>Transaksi</span><span class="badge"></span></div>
+                    <div class="nav-item" data-page="daftarbarang" data-title="Data Barang"><i class="fas fa-boxes"></i><span>Data Barang</span></div>
+                    <div class="nav-item" data-page="masuk" data-title="Barang Masuk"><i class="fas fa-truck-loading"></i><span>Barang Masuk</span></div>
+                    <div class="nav-item" data-page="registrasi" data-title="Registrasi"><i class="fas fa-plus-circle"></i><span>Registrasi</span></div>
                 </div>
                 <div class="nav-section">
                     <div class="nav-section-title">Laporan</div>
-                    <div class="nav-item" data-page="riwayat_transaksi" data-title="Riwayat Transaksi">
-                        <i class="fas fa-history"></i>
-                        <span>Riwayat</span>
-                    </div>
-                    <div class="nav-item" data-page="review_restok" data-title="Wajib Restok">
-                        <i class="fas fa-exclamation-triangle"></i>
-                        <span>Wajib Restok</span>
-                        <span class="badge orange"></span>
-                    </div>
-                    <div class="nav-item" id="databaseShortcut">
-                        <i class="fas fa-database"></i>
-                        <span>Database</span>
-                    </div>
+                    <div class="nav-item" data-page="riwayat_transaksi" data-title="Riwayat"><i class="fas fa-history"></i><span>Riwayat</span></div>
+                    <div class="nav-item" data-page="review_restok" data-title="Wajib Restok"><i class="fas fa-exclamation-triangle"></i><span>Wajib Restok</span><span class="badge orange"></span></div>
+                    <div class="nav-item" id="databaseShortcut"><i class="fas fa-database"></i><span>Database</span></div>
                 </div>
             </nav>
-
             <div class="nav-overlay" id="navOverlay"></div>
 
             <div class="main-content">
                 <div class="toolbar">
                     <div class="breadcrumb">
-                        <i class="fas fa-home"></i>
-                        <span>/</span>
-                        <span class="current" id="breadcrumbCurrent">Dashboard</span>
+                        <i class="fas fa-home"></i><span>/</span><span class="current" id="breadcrumbCurrent">Dashboard</span>
                     </div>
                     <div class="actions">
-                        <button onclick="refreshContent()">
-                            <i class="fas fa-sync-alt"></i>
-                            <span>Refresh</span>
-                        </button>
-                        <button class="primary" onclick="openDatabase()">
-                            <i class="fas fa-database"></i>
-                            <span>Database</span>
-                        </button>
+                        <button onclick="refreshContent()"><i class="fas fa-sync-alt"></i><span>Refresh</span></button>
+                        <button class="primary" onclick="openDatabase()"><i class="fas fa-database"></i><span>Database</span></button>
                     </div>
                 </div>
 
-                <div class="content-area" id="contentArea">
+                <div class="content-area">
                     <div class="tile-container" id="tileContainer">
                         <div class="tile" data-page="keluar" data-title="Transaksi">
                             <div class="tile-icon blue"><i class="fas fa-exchange-alt"></i></div>
                             <div class="tile-title">Transaksi</div>
-                            <div class="tile-subtitle">Keluar / Masuk</div>
+                            <div class="tile-subtitle">Hari ini</div>
                             <div class="tile-count"></div>
                         </div>
                         <div class="tile" data-page="daftarbarang" data-title="Data Barang">
@@ -1245,7 +633,7 @@
                             <div class="tile-subtitle">Total item</div>
                             <div class="tile-count"></div>
                         </div>
-                        <div class="tile" data-page="masuk" data-title="Input Barang Masuk">
+                        <div class="tile" data-page="masuk" data-title="Barang Masuk">
                             <div class="tile-icon orange"><i class="fas fa-truck-loading"></i></div>
                             <div class="tile-title">Barang Masuk</div>
                             <div class="tile-subtitle">Hari ini</div>
@@ -1267,15 +655,12 @@
                             <div class="tile-icon teal"><i class="fas fa-database"></i></div>
                             <div class="tile-title">Database</div>
                             <div class="tile-subtitle">Kelola data</div>
-                            <div class="tile-count"><i class="fas fa-arrow-right" style="font-size:18px;"></i></div>
+                            <div class="tile-count"><i class="fas fa-arrow-right" style="font-size:16px;"></i></div>
                         </div>
                     </div>
 
                     <div class="iframe-wrapper" id="iframeWrapper">
-                        <iframe id="dashboardIframe" title="Gudang Panel"
-                          style="width:100%; height:100%; border:none;"
-                          sandbox="allow-same-origin allow-scripts allow-forms allow-modals allow-popups">
-                        </iframe>
+                        <iframe id="dashboardIframe" title="Gudang Panel" sandbox="allow-same-origin allow-scripts allow-forms allow-modals allow-popups"></iframe>
                         <div class="iframe-loading" id="iframeLoading">
                             <div class="spinner-large"></div>
                             <p id="loadingText">Memuat halaman...</p>
@@ -1284,37 +669,32 @@
                 </div>
             </div>
         </div>
+
+        <nav class="bottom-nav" id="bottomNav">
+            <button class="active" data-page="dashboard" data-title="Dashboard"><i class="fas fa-th-large"></i><span>Home</span></button>
+            <button data-page="keluar" data-title="Transaksi"><i class="fas fa-exchange-alt"></i><span>Transaksi</span></button>
+            <button data-page="masuk" data-title="Barang Masuk"><i class="fas fa-truck-loading"></i><span>Masuk</span></button>
+            <button data-page="review_restok" data-title="Wajib Restok"><i class="fas fa-exclamation-triangle"></i><span>Restok</span></button>
+            <button id="bottomMoreBtn"><i class="fas fa-bars"></i><span>Menu</span></button>
+        </nav>
     </div>
 
-    <!-- ===== MODALS ===== -->
-    <div class="modal-overlay" id="welcomeModal">
-        <div class="modal-box welcome-modal">
-            <div class="modal-icon"><i class="fas fa-check-circle"></i></div>
-            <h3 id="welcomeTitle">Selamat Datang!</h3>
-            <p id="welcomeMessage">Login berhasil. Sistem siap digunakan.</p>
-            <div class="modal-actions">
-                <button class="primary" onclick="closeWelcome()">Lanjutkan</button>
-            </div>
-        </div>
-    </div>
-
+    <!-- MODALS -->
     <div class="modal-overlay" id="logoutModal">
         <div class="modal-box">
-            <div class="modal-icon warning"><i class="fas fa-sign-out-alt"></i></div>
             <h3>Konfirmasi Logout</h3>
             <p>Apakah Anda yakin ingin keluar dari sistem?</p>
             <div class="modal-actions">
-                <button onclick="closeLogoutModal()">Batal</button>
-                <button class="danger" onclick="confirmLogout()">Logout</button>
+                <button onclick="logoutModal.classList.remove('show')">Batal</button>
+                <button class="danger" onclick="performLogout()">Logout</button>
             </div>
         </div>
     </div>
 
     <div class="modal-overlay" id="sessionModal">
         <div class="modal-box">
-            <div class="modal-icon warning"><i class="fas fa-clock"></i></div>
             <h3>Sesi Akan Berakhir</h3>
-            <p>Anda telah tidak aktif selama 9 menit. Klik lanjutkan untuk memperpanjang sesi.</p>
+            <p>Anda tidak aktif selama 5 menit. Klik lanjutkan untuk memperpanjang sesi.</p>
             <div class="modal-actions">
                 <button class="primary" onclick="extendSession()">Lanjutkan Sesi</button>
             </div>
@@ -1323,528 +703,243 @@
 
     <div class="modal-overlay" id="databaseModal">
         <div class="modal-box">
-            <div class="modal-icon info"><i class="fas fa-database"></i></div>
             <h3>Pilih Database</h3>
-            <p style="margin-bottom:16px;">Pilih spreadsheet yang ingin dibuka</p>
-            <div style="display:flex;flex-direction:column;gap:10px;margin-bottom:20px;">
-                <button onclick="openDatabaseUrl('gudang')" style="padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all 0.2s;font-family:inherit;font-size:14px;width:100%;">
-                    <i class="fas fa-warehouse" style="color:var(--primary);font-size:20px;"></i>
-                    <div style="text-align:left;">
-                        <div style="font-weight:600;">Database Gudang</div>
-                        <div style="font-size:12px;color:var(--text-sub);">Spreadsheet utama</div>
-                    </div>
-                    <i class="fas fa-chevron-right" style="margin-left:auto;color:var(--text-muted);"></i>
-                </button>
-                <button onclick="openDatabaseUrl('kubus')" style="padding:12px 16px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;cursor:pointer;display:flex;align-items:center;gap:12px;transition:all 0.2s;font-family:inherit;font-size:14px;width:100%;">
-                    <i class="fas fa-water" style="color:#0d9488;font-size:20px;"></i>
-                    <div style="text-align:left;">
-                        <div style="font-weight:600;">Kubus Apung</div>
-                        <div style="font-size:12px;color:var(--text-sub);">Data khusus</div>
-                    </div>
-                    <i class="fas fa-chevron-right" style="margin-left:auto;color:var(--text-muted);"></i>
-                </button>
+            <p>Pilih spreadsheet yang ingin dibuka</p>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:16px;">
+                <button onclick="openDatabaseUrl('gudang')" style="padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;cursor:pointer;font-weight:600;">Database Gudang</button>
+                <button onclick="openDatabaseUrl('kubus')" style="padding:12px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;cursor:pointer;font-weight:600;">Kubus Apung</button>
             </div>
-            <div class="modal-actions">
-                <button onclick="closeDatabaseModal()">Tutup</button>
-            </div>
+            <div class="modal-actions"><button onclick="databaseModal.classList.remove('show')">Tutup</button></div>
         </div>
     </div>
 
     <script>
-        // ============================================================
-        //  KONFIGURASI
-        // ============================================================
         const BASE_GAS_URL = 'https://script.google.com/macros/s/AKfycbw9ixkP_en-KVmu4eV-TTvsE7Pc5KRA7yAF1ZtjDXDP-8M34YSI8KnexyvTd4WemFuF/exec';
         const DATABASE_URLS = {
             gudang: 'https://docs.google.com/spreadsheets/d/1KY1VRnHL4ojLpWvYKLDGCjKKP_FhGiDer8wNPwSAyUw/edit?gid=0#gid=0',
             kubus: 'https://docs.google.com/spreadsheets/d/1KUnskJnNTYsPIr2r4D5iTsM9HoOIulTo5WgWPtFZgZg/edit?gid=1543830157#gid=1543830157'
         };
         const IDLE_TIMEOUT = 5 * 60 * 1000;
-        const WARNING_TIME = 60;
+        const WARNING_TIME = 60 * 1000;
 
-        // ============================================================
-        //  STATE
-        // ============================================================
         let currentUser = 'Operator';
         let idleTimer = null;
-        let idleTimeRemaining = IDLE_TIMEOUT;
-        let isIdleWarningShown = false;
+        let idleRemaining = IDLE_TIMEOUT;
         let isPageOpen = false;
+        let iframeTimeout = null;
 
-        // ============================================================
-        //  DOM ELEMENTS
-        // ============================================================
         const loginScreen = document.getElementById('loginScreen');
         const dashboardScreen = document.getElementById('dashboardScreen');
-        const loginForm = document.getElementById('loginForm');
-        const passwordInput = document.getElementById('password');
-        const passwordToggle = document.getElementById('passwordToggle');
-        const loginBtn = document.getElementById('loginBtn');
-        const loginText = document.getElementById('loginText');
-        const messageDiv = document.getElementById('message');
-        const dashboardIframe = document.getElementById('dashboardIframe');
-        const iframeWrapper = document.getElementById('iframeWrapper');
-        const iframeLoading = document.getElementById('iframeLoading');
-        const loadingText = document.getElementById('loadingText');
-        const tileContainer = document.getElementById('tileContainer');
-        const navItems = document.querySelectorAll('.nav-item');
-        const dropdownName = document.getElementById('dropdownName');
-        const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
-        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
         const navSide = document.getElementById('navSide');
         const navOverlay = document.getElementById('navOverlay');
-        const welcomeModal = document.getElementById('welcomeModal');
+        const userDropdown = document.getElementById('userDropdown');
+        const tileContainer = document.getElementById('tileContainer');
+        const iframeWrapper = document.getElementById('iframeWrapper');
+        const dashboardIframe = document.getElementById('dashboardIframe');
+        const iframeLoading = document.getElementById('iframeLoading');
+        const loadingText = document.getElementById('loadingText');
+        const breadcrumbCurrent = document.getElementById('breadcrumbCurrent');
+        const backButton = document.getElementById('backButton');
         const logoutModal = document.getElementById('logoutModal');
         const sessionModal = document.getElementById('sessionModal');
         const databaseModal = document.getElementById('databaseModal');
-        const backButton = document.getElementById('backButton');
-        const userArea = document.getElementById('userArea');
-        const userDropdown = document.getElementById('userDropdown');
-        const dropdownLogout = document.getElementById('dropdownLogout');
-        const dropdownDatabase = document.getElementById('dropdownDatabase');
 
-        // ============================================================
-        //  FUNGSI UTILITY
-        // ============================================================
         function showMessage(text, type) {
-            messageDiv.textContent = text;
-            messageDiv.className = `message ${type}`;
-            messageDiv.style.display = 'block';
-            setTimeout(() => { messageDiv.style.display = 'none'; }, 3000);
+            const el = document.getElementById('message');
+            el.textContent = text;
+            el.className = `message ${type}`;
+            setTimeout(() => { el.className = 'message'; }, 3000);
         }
 
-        function closeAllDropdowns() { userDropdown.classList.remove('show'); }
-
-        // ============================================================
-        //  PASSWORD TOGGLE
-        // ============================================================
-        passwordToggle.addEventListener('click', () => {
-            const isPassword = passwordInput.type === 'password';
-            passwordInput.type = isPassword ? 'text' : 'password';
-            passwordToggle.innerHTML = isPassword ? '<i class="fas fa-eye-slash"></i>' : '<i class="fas fa-eye"></i>';
+        document.getElementById('passwordToggle').addEventListener('click', () => {
+            const inp = document.getElementById('password');
+            inp.type = inp.type === 'password' ? 'text' : 'password';
         });
 
-        // ============================================================
-        //  USER DROPDOWN
-        // ============================================================
-        userArea.addEventListener('click', (e) => {
+        document.getElementById('userArea').addEventListener('click', (e) => {
             e.stopPropagation();
             userDropdown.classList.toggle('show');
         });
+        document.addEventListener('click', () => userDropdown.classList.remove('show'));
+        document.getElementById('dropdownDatabase').addEventListener('click', openDatabase);
+        document.getElementById('dropdownLogout').addEventListener('click', () => logoutModal.classList.add('show'));
 
-        document.addEventListener('click', () => { closeAllDropdowns(); });
-        userDropdown.addEventListener('click', (e) => { e.stopPropagation(); });
-
-        dropdownLogout.addEventListener('click', () => {
-            closeAllDropdowns();
-            showLogoutModal();
-        });
-
-        dropdownDatabase.addEventListener('click', () => {
-            closeAllDropdowns();
-            openDatabase();
-        });
-
-        // ============================================================
-        //  BACK BUTTON
-        // ============================================================
-        function updateBackButton() {
-            if (isPageOpen && iframeWrapper.classList.contains('active') && iframeWrapper.style.display !== 'none') {
-                backButton.classList.add('visible');
+        document.getElementById('sidebarToggleBtn').addEventListener('click', () => {
+            if (window.innerWidth <= 768) {
+                navSide.classList.toggle('show');
+                navOverlay.classList.toggle('show');
             } else {
-                backButton.classList.remove('visible');
-            }
-        }
-
-        backButton.addEventListener('click', (e) => {
-            e.preventDefault();
-            e.stopPropagation();
-            goBackToDashboard();
-        });
-
-        function goBackToDashboard() {
-            if (isPageOpen) {
-                showDashboard();
-                history.pushState({ page: 'dashboard' }, 'Dashboard', window.location.pathname);
-                updateBackButton();
-            }
-        }
-
-        // ============================================================
-        //  LOGIN
-        // ============================================================
-        loginForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            const pwd = passwordInput.value.trim();
-            if (!pwd) { showMessage('Masukkan password sistem', 'error'); return; }
-
-            loginBtn.disabled = true;
-            loginText.innerHTML = '<span class="spinner"></span> Memproses...';
-
-            try {
-                const controller = new AbortController();
-                const timeoutId = setTimeout(() => controller.abort(), 10000);
-
-                const response = await fetch(BASE_GAS_URL, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: `password=${encodeURIComponent(pwd)}`,
-                    signal: controller.signal
-                });
-
-                clearTimeout(timeoutId);
-                const result = await response.json();
-
-                if (result && result.success === true) {
-                    currentUser = result.name || 'Operator';
-                    localStorage.setItem('gudang_auth_token', 'true');
-                    localStorage.setItem('gudang_username', currentUser);
-                    localStorage.setItem('gudang_login_time', Date.now().toString());
-                    showWelcomeModal(currentUser);
-                } else {
-                    showMessage(result.message || 'Password salah atau akses ditolak', 'error');
-                }
-            } catch (err) {
-                console.warn(err);
-                showMessage('Gagal koneksi ke server', 'error');
-            } finally {
-                loginBtn.disabled = false;
-                loginText.innerHTML = '<i class="fas fa-sign-in-alt" style="margin-right:8px;"></i>Masuk';
+                navSide.classList.toggle('collapsed');
             }
         });
-
-        // ============================================================
-        //  WELCOME MODAL
-        // ============================================================
-        function showWelcomeModal(userName) {
-            document.getElementById('welcomeTitle').textContent = `Selamat Datang, ${userName}!`;
-            document.getElementById('welcomeMessage').textContent = 'Login berhasil. Sistem siap digunakan.';
-            welcomeModal.classList.add('show');
-        }
-
-        function closeWelcome() {
-            welcomeModal.classList.remove('show');
-            enterDashboard();
-        }
-
-        // ============================================================
-        //  DASHBOARD
-        // ============================================================
-        function enterDashboard() {
-            loginScreen.style.display = 'none';
-            dashboardScreen.style.display = 'flex';
-            updateUserDisplay();
-            startIdleTimer();
-            showDashboard();
-        }
-
-        function updateUserDisplay() {
-            dropdownName.textContent = currentUser;
-        }
-
-        function showDashboard() {
-            tileContainer.style.display = 'grid';
-            iframeWrapper.classList.remove('active');
-            iframeWrapper.style.display = 'none';
-            dashboardIframe.src = 'about:blank';
-            setActiveNav('dashboard');
-            breadcrumbCurrent.textContent = 'Dashboard';
-            resetIdleTimer();
-            isPageOpen = false;
-            updateBackButton();
-            history.pushState({ page: 'dashboard' }, 'Dashboard', window.location.pathname);
-        }
-
-        function setActiveNav(page) {
-            navItems.forEach(item => {
-                item.classList.remove('active');
-                if (item.dataset.page === page) item.classList.add('active');
-            });
-        }
-
-        // ============================================================
-        //  NAVIGASI
-        // ============================================================
-        navItems.forEach(item => {
-            item.addEventListener('click', () => {
-                const page = item.dataset.page;
-                const title = item.dataset.title || item.querySelector('span')?.textContent || 'Halaman';
-                if (page === 'dashboard') {
-                    showDashboard();
-                } else if (page) {
-                    openPage(page, title);
-                }
-                closeMobileMenu();
-                resetIdleTimer();
-            });
+        document.getElementById('bottomMoreBtn').addEventListener('click', () => {
+            navSide.classList.toggle('show');
+            navOverlay.classList.toggle('show');
         });
+        navOverlay.addEventListener('click', closeDrawer);
 
-        document.querySelectorAll('.tile[data-page]').forEach(tile => {
-            tile.addEventListener('click', () => {
-                const page = tile.dataset.page;
-                const title = tile.dataset.title || tile.querySelector('.tile-title')?.textContent || 'Halaman';
-                openPage(page, title);
-                resetIdleTimer();
-            });
-        });
-
-        document.getElementById('databaseShortcut').addEventListener('click', () => {
-            closeMobileMenu();
-            openDatabase();
-        });
-        document.getElementById('databaseTile').addEventListener('click', openDatabase);
-
-        // ============================================================
-        //  MOBILE MENU
-        // ============================================================
-        function closeMobileMenu() {
+        function closeDrawer() {
             navSide.classList.remove('show');
             navOverlay.classList.remove('show');
         }
 
-        function toggleMobileMenu() {
-            navSide.classList.toggle('show');
-            navOverlay.classList.toggle('show');
-        }
-
-        mobileMenuToggle.addEventListener('click', toggleMobileMenu);
-        navOverlay.addEventListener('click', closeMobileMenu);
-
-        window.addEventListener('resize', () => {
-            if (window.innerWidth > 768) closeMobileMenu();
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const pwd = document.getElementById('password').value.trim();
+            const btn = document.getElementById('loginBtn');
+            btn.disabled = true;
+            try {
+                const res = await fetch(BASE_GAS_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `action=login&password=${encodeURIComponent(pwd)}`
+                });
+                const result = await res.json();
+                if (result && result.success) {
+                    currentUser = result.name || 'Operator';
+                    localStorage.setItem('gudang_auth_token', 'true');
+                    localStorage.setItem('gudang_username', currentUser);
+                    enterDashboard();
+                } else {
+                    showMessage(result.message || 'Password salah', 'error');
+                }
+            } catch {
+                showMessage('Gagal koneksi ke server', 'error');
+            } finally {
+                btn.disabled = false;
+            }
         });
 
-        // ============================================================
-        //  OPEN PAGE
-        // ============================================================
-        let currentTimeout = null;
+        async function loadDashboardSummary() {
+            try {
+                const res = await fetch(`${BASE_GAS_URL}?action=dashboard_summary`);
+                const json = await res.json();
+                if (!json || !json.success) return;
+
+                const setCount = (page, val) => {
+                    const el = document.querySelector(`.tile[data-page="${page}"] .tile-count`);
+                    if (el) el.textContent = val;
+                };
+                setCount('keluar', json.keluarHariIni + json.masukHariIni);
+                setCount('daftarbarang', json.totalBarang);
+                setCount('masuk', json.masukHariIni);
+                setCount('review_restok', json.wajibRestok);
+                setCount('riwayat_transaksi', json.totalTransaksi);
+
+                const badge = document.querySelector('.nav-item[data-page="review_restok"] .badge');
+                if (badge) badge.textContent = json.wajibRestok > 0 ? json.wajibRestok : '';
+                if (json.updatedAt) document.getElementById('syncBadge').textContent = `Sync: ${json.updatedAt}`;
+            } catch (err) {
+                console.warn('Summary error:', err);
+            }
+        }
+
+        function setActiveNav(page) {
+            document.querySelectorAll('.nav-item').forEach(el => el.classList.toggle('active', el.dataset.page === page));
+            document.querySelectorAll('#bottomNav button[data-page]').forEach(el => el.classList.toggle('active', el.dataset.page === page));
+        }
+
+        function showDashboard() {
+            isPageOpen = false;
+            tileContainer.style.display = 'grid';
+            iframeWrapper.classList.remove('active');
+            dashboardIframe.src = 'about:blank';
+            breadcrumbCurrent.textContent = 'Dashboard';
+            backButton.classList.remove('visible');
+            setActiveNav('dashboard');
+            resetIdleTimer();
+            loadDashboardSummary();
+        }
 
         function openPage(page, title) {
-            const url = `${BASE_GAS_URL}?page=${page}`;
-
-            history.pushState({ page: page }, title || page, window.location.pathname);
-
-            tileContainer.style.display = 'none';
-            iframeWrapper.style.display = 'block';
-            iframeWrapper.classList.add('active');
-
-            iframeLoading.classList.add('active');
-            loadingText.textContent = `Memuat ${title || 'halaman'}...`;
-            dashboardIframe.style.display = 'block';
-
-            if (currentTimeout) clearTimeout(currentTimeout);
-            currentTimeout = setTimeout(() => {
-                if (iframeLoading.classList.contains('active')) {
-                    iframeLoading.classList.remove('active');
-                    showMessage('Gagal memuat halaman, cek koneksi', 'error');
-                }
-            }, 12000);
-
-            dashboardIframe.onload = () => {
-                if (currentTimeout) clearTimeout(currentTimeout);
-                iframeLoading.classList.remove('active');
-                isPageOpen = true;
-                updateBackButton();
-            };
-
-            dashboardIframe.onerror = () => {
-                if (currentTimeout) clearTimeout(currentTimeout);
-                iframeLoading.classList.remove('active');
-                showMessage('Error loading page', 'error');
-                isPageOpen = true;
-                updateBackButton();
-            };
-
-            dashboardIframe.src = url;
-
-            setActiveNav(page);
-            breadcrumbCurrent.textContent = title || page;
-            resetIdleTimer();
             isPageOpen = true;
-            updateBackButton();
+            tileContainer.style.display = 'none';
+            iframeWrapper.classList.add('active');
+            iframeLoading.classList.add('active');
+            loadingText.textContent = `Memuat ${title}...`;
+            breadcrumbCurrent.textContent = title;
+            backButton.classList.add('visible');
+            setActiveNav(page);
+            closeDrawer();
+
+            clearTimeout(iframeTimeout);
+            iframeTimeout = setTimeout(() => iframeLoading.classList.remove('active'), 12000);
+            dashboardIframe.onload = () => {
+                clearTimeout(iframeTimeout);
+                iframeLoading.classList.remove('active');
+            };
+            dashboardIframe.src = `${BASE_GAS_URL}?page=${encodeURIComponent(page)}`;
+            resetIdleTimer();
         }
 
         function refreshContent() {
-            const currentSrc = dashboardIframe.src;
-            if (currentSrc && currentSrc !== 'about:blank' && iframeWrapper.classList.contains('active')) {
+            if (isPageOpen && dashboardIframe.src !== 'about:blank') {
                 iframeLoading.classList.add('active');
-                loadingText.textContent = '🔄 Memuat ulang...';
-                dashboardIframe.src = currentSrc;
-                isPageOpen = true;
-                updateBackButton();
+                dashboardIframe.src = dashboardIframe.src;
             } else {
-                showDashboard();
+                loadDashboardSummary();
             }
-            resetIdleTimer();
         }
 
-        // ============================================================
-        //  DATABASE
-        // ============================================================
-        function openDatabase() {
-            databaseModal.classList.add('show');
-            resetIdleTimer();
-        }
-
-        function closeDatabaseModal() { databaseModal.classList.remove('show'); }
-
+        function openDatabase() { databaseModal.classList.add('show'); }
         function openDatabaseUrl(type) {
-            const url = DATABASE_URLS[type];
-            if (url) {
-                window.open(url, '_blank');
-                closeDatabaseModal();
-            }
+            if (DATABASE_URLS[type]) window.open(DATABASE_URLS[type], '_blank');
+            databaseModal.classList.remove('show');
         }
 
-        // ============================================================
-        //  LOGOUT
-        // ============================================================
-        function showLogoutModal() {
-            logoutModal.classList.add('show');
-            resetIdleTimer();
-        }
-
-        function closeLogoutModal() { logoutModal.classList.remove('show'); }
-
-        function confirmLogout() {
-            logoutModal.classList.remove('show');
-            performLogout();
+        function enterDashboard() {
+            document.getElementById('dropdownName').textContent = currentUser;
+            loginScreen.style.display = 'none';
+            dashboardScreen.style.display = 'flex';
+            startIdleTimer();
+            showDashboard();
         }
 
         function performLogout() {
             localStorage.removeItem('gudang_auth_token');
             localStorage.removeItem('gudang_username');
-            localStorage.removeItem('gudang_login_time');
+            logoutModal.classList.remove('show');
             dashboardScreen.style.display = 'none';
             loginScreen.style.display = 'flex';
-            passwordInput.value = '';
-            messageDiv.style.display = 'none';
-            dashboardIframe.src = 'about:blank';
-            iframeLoading.classList.remove('active');
-            iframeWrapper.classList.remove('active');
-            iframeWrapper.style.display = 'none';
-            tileContainer.style.display = 'grid';
-            currentUser = 'Operator';
-            updateUserDisplay();
-            stopIdleTimer();
-            isPageOpen = false;
-            updateBackButton();
-            closeAllDropdowns();
-            closeMobileMenu();
-            history.replaceState(null, '', window.location.pathname);
+            document.getElementById('password').value = '';
+            clearInterval(idleTimer);
         }
 
-        // ============================================================
-        //  IDLE TIMER
-        // ============================================================
         function startIdleTimer() {
-            stopIdleTimer();
-            idleTimeRemaining = IDLE_TIMEOUT;
-            isIdleWarningShown = false;
-
+            clearInterval(idleTimer);
+            idleRemaining = IDLE_TIMEOUT;
             idleTimer = setInterval(() => {
-                idleTimeRemaining -= 1000;
-                if (idleTimeRemaining <= 0) {
-                    stopIdleTimer();
-                    showSessionExpired();
-                }
-                if (idleTimeRemaining <= WARNING_TIME * 1000 && !isIdleWarningShown) {
-                    isIdleWarningShown = true;
-                    sessionModal.classList.add('show');
-                }
+                idleRemaining -= 1000;
+                if (idleRemaining <= WARNING_TIME && idleRemaining > 0) sessionModal.classList.add('show');
+                if (idleRemaining <= 0) performLogout();
             }, 1000);
-
-            const resetEvents = ['click', 'mousemove', 'keydown', 'scroll', 'touchstart'];
-            resetEvents.forEach(event => {
-                document.addEventListener(event, resetIdleTimer);
-            });
+            ['click', 'keydown', 'touchstart'].forEach(ev => document.addEventListener(ev, resetIdleTimer));
         }
 
         function resetIdleTimer() {
-            if (!idleTimer) return;
-            idleTimeRemaining = IDLE_TIMEOUT;
-            isIdleWarningShown = false;
-            if (sessionModal.classList.contains('show')) {
-                sessionModal.classList.remove('show');
-            }
+            idleRemaining = IDLE_TIMEOUT;
+            sessionModal.classList.remove('show');
         }
+        function extendSession() { resetIdleTimer(); }
 
-        function stopIdleTimer() {
-            if (idleTimer) {
-                clearInterval(idleTimer);
-                idleTimer = null;
-            }
-            const resetEvents = ['click', 'mousemove', 'keydown', 'scroll', 'touchstart'];
-            resetEvents.forEach(event => {
-                document.removeEventListener(event, resetIdleTimer);
+        backButton.addEventListener('click', showDashboard);
+        document.getElementById('databaseShortcut').addEventListener('click', () => { closeDrawer(); openDatabase(); });
+        document.getElementById('databaseTile').addEventListener('click', openDatabase);
+
+        document.querySelectorAll('.nav-item[data-page], .tile[data-page], #bottomNav button[data-page]').forEach(el => {
+            el.addEventListener('click', () => {
+                const page = el.dataset.page;
+                const title = el.dataset.title || 'Halaman';
+                if (page === 'dashboard') showDashboard();
+                else openPage(page, title);
             });
-        }
-
-        function showSessionExpired() {
-            sessionModal.classList.remove('show');
-            showMessage('Sesi berakhir karena tidak aktif', 'error');
-            setTimeout(performLogout, 1500);
-        }
-
-        function extendSession() {
-            sessionModal.classList.remove('show');
-            resetIdleTimer();
-            showMessage('Sesi diperpanjang', 'success');
-        }
-
-        // ============================================================
-        //  BACK BUTTON HANDLING
-        // ============================================================
-        window.addEventListener('popstate', (event) => {
-            const isLoggedIn = localStorage.getItem('gudang_auth_token') === 'true';
-            if (!isLoggedIn || dashboardScreen.style.display !== 'flex') return;
-            if (event.state && event.state.page === 'dashboard') return;
-            if (isPageOpen && iframeWrapper.classList.contains('active') && iframeWrapper.style.display !== 'none') {
-                showDashboard();
-                history.pushState({ page: 'dashboard' }, 'Dashboard', window.location.pathname);
-                updateBackButton();
-            } else {
-                history.pushState({ page: 'dashboard' }, 'Dashboard', window.location.pathname);
-            }
         });
 
-        document.addEventListener('keydown', (e) => {
-            if (e.key === 'Escape' || e.keyCode === 27) {
-                const isLoggedIn = localStorage.getItem('gudang_auth_token') === 'true';
-                if (isLoggedIn && dashboardScreen.style.display === 'flex') {
-                    if (isPageOpen && iframeWrapper.classList.contains('active') && iframeWrapper.style.display !== 'none') {
-                        e.preventDefault();
-                        goBackToDashboard();
-                    }
-                }
-            }
-        });
-
-        // ============================================================
-        //  INIT
-        // ============================================================
         document.addEventListener('DOMContentLoaded', () => {
-            const isLogged = localStorage.getItem('gudang_auth_token');
-            const savedName = localStorage.getItem('gudang_username');
-            if (isLogged === 'true' && savedName) {
-                currentUser = savedName;
-                loginScreen.style.display = 'none';
-                dashboardScreen.style.display = 'flex';
-                updateUserDisplay();
-                showDashboard();
-                startIdleTimer();
-            } else {
-                loginScreen.style.display = 'flex';
-                dashboardScreen.style.display = 'none';
+            if (localStorage.getItem('gudang_auth_token') === 'true') {
+                currentUser = localStorage.getItem('gudang_username') || 'Operator';
+                enterDashboard();
             }
-
-            document.querySelectorAll('.modal-overlay').forEach(modal => {
-                modal.addEventListener('click', (e) => {
-                    if (e.target === modal) modal.classList.remove('show');
-                });
-            });
-
-            updateBackButton();
         });
     </script>
 </body>
