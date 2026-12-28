@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <title>Dashboard Reservasi — PIT Service Air</title>
+<link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1epNooRjZvcyiJ5gYIzYwg0pNafORZVa_=w300">
+<link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1epNooRjZvcyiJ5gYIzYwg0pNafORZVa_=w300">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -71,8 +73,8 @@ iframe{width:100%;height:100%;border:1px solid var(--border);border-radius:var(-
 <body>
 <header id="mainHeader"><div class="header-content">
 <div class="header-left">
-<button class="back-btn" id="backBtn" onclick="showDashboard()"><i class="fa-solid fa-arrow-left"></i></button>
-<a href="index.html" class="home-link" id="homeLink"><i class="fa-solid fa-house"></i></a>
+<button class="back-btn" id="backBtn" onclick="showDashboard()" aria-label="Kembali ke Dashboard"><i class="fa-solid fa-arrow-left"></i></button>
+<a href="index.html" class="home-link" id="homeLink" aria-label="Beranda"><i class="fa-solid fa-house"></i></a>
 <h1 class="header-title">Data Orderan</h1>
 </div>
 <nav class="nav-menu" id="navMenu">
@@ -84,7 +86,7 @@ iframe{width:100%;height:100%;border:1px solid var(--border);border-radius:var(-
 <div class="nav-item" data-title="Creat Reservasi" data-url="https://erp.sap.pamapersada.net/sap/bc/ui2/flp?sap-client=300&sap-language=EN#Shell-home" onclick="handleNavClick(this,'blank')"><i class="fa-solid fa-pen"></i><span class="nav-label">Creat Reservasi</span></div>
 </nav></div></header>
 
-<button class="floating-home-btn" id="floatingHomeBtn" onclick="showDashboard()"><i class="fa-solid fa-house"></i></button>
+<button class="floating-home-btn" id="floatingHomeBtn" onclick="showDashboard()" aria-label="Kembali ke Beranda"><i class="fa-solid fa-house"></i></button>
 
 <div class="main-container">
 <div class="warning-message" id="warningMessage"><i class="fa-solid fa-circle-info"></i><span>Jika halaman tidak muncul, pastikan Anda sudah login ke akun Google yang sesuai</span></div>
@@ -111,6 +113,33 @@ iframe{width:100%;height:100%;border:1px solid var(--border);border-radius:var(-
 <div class="footer"><p><i class="fa-regular fa-copyright"></i> 2026 PIT Service Air — Sistem Manajemen Reservation</p></div>
 
 <script>
+// Konfigurasi Branding Terpusat
+const APP_CONFIG = {
+  name: "Dashboard Reservasi — PIT Service Air",
+  logoUrl: "",
+  faviconUrl: "https://lh3.googleusercontent.com/d/1epNooRjZvcyiJ5gYIzYwg0pNafORZVa_=w300",
+  primaryColor: "#1e3a8a",
+  secondaryColor: "#2563eb"
+};
+
+function setFavicon(url) {
+  if (!url) return;
+  let icon = document.querySelector('link[rel="icon"]');
+  if (!icon) {
+    icon = document.createElement("link");
+    icon.rel = "icon";
+    document.head.appendChild(icon);
+  }
+  icon.href = url;
+}
+
+function applyBranding() {
+  document.title = APP_CONFIG.name;
+  setFavicon(APP_CONFIG.faviconUrl);
+  document.documentElement.style.setProperty("--primary", APP_CONFIG.primaryColor);
+  document.documentElement.style.setProperty("--primary-light", APP_CONFIG.secondaryColor);
+}
+
 const frame=document.getElementById('konten'),loader=document.getElementById('loader'),backBtn=document.getElementById('backBtn'),
 navItems=document.querySelectorAll('.nav-item'),navMenu=document.getElementById('navMenu'),
 welcomeSection=document.getElementById('welcomeSection'),dashboardCards=document.getElementById('dashboardCards'),
@@ -146,7 +175,10 @@ setDashboardMode(true);frame.src='about:blank';
 clearTimeout(window.welcomeTimeout);
 window.welcomeTimeout=setTimeout(()=>welcomeSection.classList.add('hide'),3000);
 }
-window.addEventListener('DOMContentLoaded',showDashboard);
+window.addEventListener('DOMContentLoaded',()=>{
+  applyBranding();
+  showDashboard();
+});
 </script>
 </body>
 </html>
