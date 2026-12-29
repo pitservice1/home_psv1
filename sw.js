@@ -11,7 +11,7 @@ const STATIC_CACHE = 'psv1-static-' + SW_VERSION;
 const SHELL_CACHE = 'psv1-shell-' + SW_VERSION;
 const IMAGE_CACHE = 'psv1-image-' + SW_VERSION;
 
-const APP_SHELL = ['/', '/index.html'];
+const APP_SHELL = ['./', './index.html'];
 // JANGAN masukkan version.json di sini, biar selalu fresh
 
 // Precahce HANYA yang kecil & penting. Gambar HD JANGAN di sini.
@@ -29,9 +29,10 @@ const STATIC_ASSETS = [
 async function trimCache(cacheName, maxItems) {
   const cache = await caches.open(cacheName);
   const keys = await cache.keys();
-  if (keys.length > maxItems) {
-    await cache.delete(keys[0]);
-    await trimCache(cacheName, maxItems);
+  let i = 0;
+  while (keys.length - i > maxItems) {
+    await cache.delete(keys[i]);
+    i++;
   }
 }
 
@@ -79,7 +80,15 @@ self.addEventListener('fetch', (event) => {
   if (!url.protocol.startsWith('http')) return;
 
   // Jangan cache audio / radio streaming, biar tetap live
-  if (url.hostname.includes('stream') || url.hostname.includes('radio') || url.pathname.includes('.mp3') || req.headers.get('range')) {
+  // Jangan cache audio / radio streaming, maupun endpoint GAS API
+  if (
+    url.hostname.includes('stream') ||
+    url.hostname.includes('radio') ||
+    url.hostname === 'script.google.com' ||
+    url.hostname === 'script.googleusercontent.com' ||
+    url.pathname.includes('.mp3') ||
+    req.headers.get('range')
+  ) {
     return; // Biarkan browser langsung ke jaringan
   }
 
@@ -95,26 +104,26 @@ self.addEventListener('fetch', (event) => {
                  url.pathname.endsWith('.html') ||
                  url.pathname.endsWith('/');
 
-  if (isHTML) {
+  if (isHTML && url.origin === self.location.origin) {
     event.respondWith(
       (async () => {
-        // Pakai preload kalau ada, ini yang bikin cepat
+        // Pakai preload kalau ada & status OK (hindari cache halaman error)
         const preload = await event.preloadResponse;
-        if (preload) {
+        if (preload && preload.ok && preload.type === 'basic') {
           const cache = await caches.open(SHELL_CACHE);
           cache.put(req, preload.clone());
           return preload;
         }
         try {
           const res = await fetch(req, { cache: 'no-store' });
-          if (res && res.ok) {
+          if (res && res.ok && res.type === 'basic') {
             const cache = await caches.open(SHELL_CACHE);
             cache.put(req, res.clone());
           }
           return res;
         } catch {
           const cache = await caches.open(SHELL_CACHE);
-          const cached = await cache.match(req) || await cache.match('/index.html') || await cache.match('/');
+          const cached = await cache.match(req) || await cache.match('./index.html') || await cache.match('./');
           return cached || new Response('Offline', { status: 503 });
         }
       })()
