@@ -31,6 +31,7 @@
 
     html, body {
         height: 100vh;
+        height: 100dvh;
         overflow: hidden;
         background-color: var(--bg);
         color: var(--text-main);
@@ -60,6 +61,13 @@
         gap: 10px;
         min-width: 0;
         flex: 1;
+    }
+
+    .header-right {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        flex-shrink: 0;
     }
 
     .icon-btn {
@@ -115,6 +123,8 @@
         font-weight: 500;
     }
 
+    .user-chip.hidden { display: none; }
+
     /* ===== MAIN ===== */
     .main {
         flex: 1;
@@ -124,6 +134,10 @@
         padding: 12px;
         min-height: 0;
         overflow: hidden;
+    }
+
+    .main.embed-mode {
+        padding: 0;
     }
 
     /* ===== LAUNCHER / GRID MENU ===== */
@@ -147,19 +161,21 @@
         flex-shrink: 0;
     }
 
-    /* Grid standar launchpad */
+    /* Grid kotak ala SAP Fiori Launchpad */
     .menu-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
         gap: 12px;
         padding: 14px;
     }
 
     .menu-card {
         display: flex;
+        flex-direction: column;
         align-items: center;
-        gap: 14px;
-        padding: 16px 18px;
+        justify-content: center;
+        gap: 10px;
+        padding: 16px 12px;
         background: #fff;
         border: 1px solid var(--border);
         border-radius: var(--radius);
@@ -169,10 +185,10 @@
         min-width: 0;
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
         cursor: pointer;
-        text-align: left;
+        text-align: center;
         font-family: inherit;
         width: 100%;
-        min-height: 80px;
+        aspect-ratio: 1 / 1;
     }
 
     .menu-card:hover {
@@ -203,35 +219,33 @@
 
     .menu-card-body {
         min-width: 0;
-        flex: 1;
+        width: 100%;
         overflow: hidden;
     }
 
     .menu-card-title {
-        font-size: 14px;
+        font-size: 13px;
         font-weight: 700;
         color: var(--text-main);
-        margin-bottom: 3px;
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        margin-bottom: 4px;
+        line-height: 1.25;
     }
 
     .menu-card-desc {
         font-size: 11px;
         color: var(--text-sub);
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
+        line-height: 1.3;
     }
 
-    /* ===== EMBED / IFRAME VIEW ===== */
+    /* ===== EMBED / IFRAME VIEW (FULL TANPA CELAH) ===== */
     .embed-view {
         flex: 1;
         display: none;
         flex-direction: column;
         min-height: 0;
         position: relative;
+        width: 100%;
+        height: 100%;
     }
 
     .embed-view.active { display: flex; }
@@ -239,13 +253,15 @@
     .embed-frame-wrapper {
         flex: 1;
         background: #fff;
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
         overflow: hidden;
         display: flex;
         flex-direction: column;
         min-height: 0;
+        width: 100%;
+        height: 100%;
     }
 
     .embed-frame-wrapper iframe {
@@ -256,21 +272,22 @@
         background: #fff;
     }
 
-    /* ===== LOADING ===== */
+    /* ===== LOADING & FALLBACK ===== */
     .embed-loading {
         position: absolute;
         inset: 0;
-        background: rgba(255, 255, 255, 0.92);
+        background: rgba(255, 255, 255, 0.96);
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: 12px;
         z-index: 5;
-        font-size: 12px;
+        font-size: 13px;
         color: var(--text-sub);
+        padding: 20px;
+        text-align: center;
         transition: opacity 0.2s;
-        border-radius: var(--radius);
     }
 
     .embed-loading.hidden { display: none; }
@@ -286,6 +303,36 @@
 
     @keyframes spin { to { transform: rotate(360deg); } }
 
+    .fallback-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 6px;
+        padding: 9px 16px;
+        background: var(--primary);
+        color: #fff;
+        border: none;
+        border-radius: var(--radius);
+        font-size: 12px;
+        font-weight: 600;
+        text-decoration: none;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    .fallback-btn:hover {
+        background: var(--primary-dark);
+    }
+
+    .fallback-btn.hidden { display: none; }
+
+    .fallback-hint {
+        font-size: 11px;
+        color: var(--text-muted);
+        max-width: 280px;
+        line-height: 1.4;
+    }
+
     /* ===== FOOTER ===== */
     footer {
         text-align: center;
@@ -298,6 +345,8 @@
         font-weight: 500;
     }
 
+    footer.hidden { display: none; }
+
     /* ===== RESPONSIVE ===== */
     @media (max-width: 768px) {
         .app-header { padding: 6px 12px; gap: 8px; min-height: 46px; }
@@ -305,39 +354,41 @@
         .header-title { font-size: 11px; }
 
         .main { padding: 8px; }
+        .main.embed-mode { padding: 0; }
 
         .menu-grid {
             grid-template-columns: repeat(2, 1fr);
-            gap: 8px;
+            gap: 10px;
             padding: 10px;
         }
 
-        .menu-card { padding: 12px; gap: 10px; min-height: 70px; }
-        .menu-card-icon { width: 40px; height: 40px; font-size: 16px; }
+        .menu-card { padding: 12px 10px; gap: 8px; }
+        .menu-card-icon { width: 42px; height: 42px; font-size: 18px; }
         .menu-card-title { font-size: 12px; }
         .menu-card-desc { font-size: 10px; }
     }
 
     @media (max-width: 480px) {
         .app-header { padding: 5px 10px; gap: 6px; }
-        .icon-btn { width: 30px; height: 30px; font-size: 12px; }
-        .header-title { font-size: 10px; }
+        .icon-btn { width: 32px; height: 32px; font-size: 12px; }
+        .header-title { font-size: 11px; }
 
         .main { padding: 6px; }
+        .main.embed-mode { padding: 0; }
 
         .menu-grid {
-            grid-template-columns: 1fr;
-            gap: 6px;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
             padding: 8px;
         }
 
         .menu-card {
-            padding: 10px 12px;
-            gap: 10px;
-            min-height: 64px;
+            padding: 12px 8px;
+            gap: 8px;
+            aspect-ratio: 1 / 1;
         }
 
-        .menu-card-icon { width: 36px; height: 36px; font-size: 14px; }
+        .menu-card-icon { width: 38px; height: 38px; font-size: 16px; }
         .menu-card-title { font-size: 12px; }
         .menu-card-desc { font-size: 10px; }
 
@@ -350,8 +401,8 @@
 <!-- ===== HEADER (SATU-SATUNYA) ===== -->
 <header class="app-header">
     <div class="header-left">
-        <!-- Home (link eksternal) -->
-        <a href="https://pitservice1.github.io/home_psv1/" class="icon-btn" title="Home Utama">
+        <!-- Home (muncul saat di menu utama, sembunyi saat embed) -->
+        <a href="https://pitservice1.github.io/home_psv1/" class="icon-btn" id="homeBtn" title="Home Utama">
             <i class="fas fa-home"></i>
         </a>
 
@@ -360,22 +411,30 @@
             <i class="fas fa-arrow-left"></i>
         </button>
 
-        <!-- Judul dinamis (tanpa icon helm) -->
+        <!-- Judul dinamis -->
         <div class="header-brand-block">
             <div class="header-title" id="headerTitle">
                 APD Management
             </div>
         </div>
     </div>
-    <div class="user-chip">
-        <i class="fas fa-user-circle"></i> Pit Service Air
+
+    <div class="header-right">
+        <!-- Fallback buka di tab baru (muncul saat embed) -->
+        <a href="#" target="_blank" rel="noopener noreferrer" class="icon-btn hidden" id="externalBtn" title="Buka di Tab Baru">
+            <i class="fas fa-external-link-alt"></i>
+        </a>
+
+        <div class="user-chip" id="userChip">
+            <i class="fas fa-user-circle"></i> Pit Service Air
+        </div>
     </div>
 </header>
 
 <!-- ===== MAIN ===== -->
-<div class="main">
+<div class="main" id="mainContainer">
 
-    <!-- LAUNCHER (GRID MENU, tanpa header "Menu Utama") -->
+    <!-- LAUNCHER (GRID MENU KOTAK) -->
     <div class="launcher" id="launcher">
         <section class="menu-section">
             <div class="menu-grid">
@@ -407,27 +466,31 @@
                     <div class="menu-card-icon"><i class="fas fa-database"></i></div>
                     <div class="menu-card-body">
                         <div class="menu-card-title">Database</div>
-                        <div class="menu-card-desc">Monitoring stok & riwayat APD</div>
+                        <div class="menu-card-desc">Monitoring stok &amp; riwayat APD</div>
                     </div>
                 </button>
             </div>
         </section>
     </div>
 
-    <!-- EMBED VIEW (FULL) -->
+    <!-- EMBED VIEW (FULL TANPA CELAH) -->
     <div class="embed-view" id="embedView">
         <div class="embed-frame-wrapper">
-            <iframe id="embedFrame" src="about:blank" title="Workspace"></iframe>
+            <iframe id="embedFrame" src="about:blank" title="Workspace" allowfullscreen></iframe>
         </div>
         <div class="embed-loading hidden" id="embedLoading">
             <div class="spinner"></div>
             <div id="embedLoadingText">Memuat...</div>
+            <div class="fallback-hint">Jika halaman tidak tampil atau diblokir oleh browser, silakan buka langsung di tab baru.</div>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="fallback-btn hidden" id="fallbackBtn">
+                <i class="fas fa-external-link-alt"></i> Buka di Tab Baru
+            </a>
         </div>
     </div>
 
 </div>
 
-<footer>
+<footer id="appFooter">
     © 2026 Pit Service Air — Enterprise Systems
 </footer>
 
@@ -438,9 +501,16 @@
     const embedLoading = document.getElementById('embedLoading');
     const embedLoadingText = document.getElementById('embedLoadingText');
     const backBtn = document.getElementById('backBtn');
+    const homeBtn = document.getElementById('homeBtn');
+    const externalBtn = document.getElementById('externalBtn');
+    const fallbackBtn = document.getElementById('fallbackBtn');
+    const userChip = document.getElementById('userChip');
+    const mainContainer = document.getElementById('mainContainer');
+    const appFooter = document.getElementById('appFooter');
     const headerTitle = document.getElementById('headerTitle');
 
     let loadingTimeout = null;
+    let fallbackTimeout = null;
 
     function openEmbed(title, url, mode) {
         // Mode "blank" = buka tab baru, tidak embed
@@ -449,32 +519,51 @@
             return;
         }
 
-        // Tampilkan embed view full
+        // Tampilkan embed view full tanpa celah
         launcher.classList.add('hidden');
         embedView.classList.add('active');
+        mainContainer.classList.add('embed-mode');
+        appFooter.classList.add('hidden');
 
-        // Header: tampil back + ubah judul
+        // Header: sembunyikan home & userChip, tampil back & externalBtn
+        homeBtn.classList.add('hidden');
+        userChip.classList.add('hidden');
         backBtn.classList.remove('hidden');
+        externalBtn.href = url;
+        externalBtn.classList.remove('hidden');
         headerTitle.textContent = title;
 
-        // Loading state
+        // Loading state & siapkan tombol fallback
         embedLoading.classList.remove('hidden');
         embedLoadingText.textContent = `Memuat ${title}...`;
+        fallbackBtn.href = url;
+        fallbackBtn.classList.add('hidden');
         embedFrame.src = 'about:blank';
+
+        // Tampilkan tombol fallback di layar loading jika muat lebih dari 4 detik
+        clearTimeout(fallbackTimeout);
+        fallbackTimeout = setTimeout(() => {
+            if (!embedLoading.classList.contains('hidden')) {
+                fallbackBtn.classList.remove('hidden');
+            }
+        }, 4000);
 
         // Load iframe
         embedFrame.onload = () => {
             clearTimeout(loadingTimeout);
+            clearTimeout(fallbackTimeout);
             embedLoading.classList.add('hidden');
         };
         embedFrame.onerror = () => {
             clearTimeout(loadingTimeout);
-            embedLoadingText.textContent = 'Gagal memuat halaman. Coba kembali.';
+            clearTimeout(fallbackTimeout);
+            embedLoadingText.textContent = 'Gagal memuat halaman di dalam aplikasi.';
+            fallbackBtn.classList.remove('hidden');
         };
 
         embedFrame.src = url;
 
-        // Fallback timeout
+        // Fallback timeout otomatis tutup spinner setelah 12 detik
         clearTimeout(loadingTimeout);
         loadingTimeout = setTimeout(() => {
             if (!embedLoading.classList.contains('hidden')) {
@@ -484,13 +573,23 @@
     }
 
     function closeEmbed() {
+        clearTimeout(loadingTimeout);
+        clearTimeout(fallbackTimeout);
+
         // Kembali ke launcher
         embedView.classList.remove('active');
         launcher.classList.remove('hidden');
+        mainContainer.classList.remove('embed-mode');
+        appFooter.classList.remove('hidden');
         embedFrame.src = 'about:blank';
 
-        // Header: sembunyikan back + kembalikan judul default
+        // Header: tampil home & userChip, sembunyikan back & externalBtn
+        homeBtn.classList.remove('hidden');
+        userChip.classList.remove('hidden');
         backBtn.classList.add('hidden');
+        externalBtn.classList.add('hidden');
+        externalBtn.href = '#';
+        fallbackBtn.href = '#';
         headerTitle.textContent = 'APD Management';
     }
 </script>
