@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>APD Pit Service 1 — SAP Fiori Launchpad</title>
 
+<link rel="icon" type="image/png" href="https://lh3.googleusercontent.com/d/1epNooRjZvcyiJ5gYIzYwg0pNafORZVa_=w300">
+<link rel="shortcut icon" href="https://lh3.googleusercontent.com/d/1epNooRjZvcyiJ5gYIzYwg0pNafORZVa_=w300">
+<link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/1epNooRjZvcyiJ5gYIzYwg0pNafORZVa_=w300">
+
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
@@ -44,21 +48,21 @@
     .app-header {
         background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
         color: #fff;
-        padding: 8px 16px;
+        padding: clamp(6px, 1.2vw, 10px) clamp(10px, 2vw, 18px);
         display: flex;
         align-items: center;
         justify-content: space-between;
         box-shadow: 0 2px 8px rgba(30, 58, 138, 0.25);
         flex-shrink: 0;
         z-index: 1000;
-        gap: 10px;
-        min-height: 52px;
+        gap: 8px;
+        min-height: 50px;
     }
 
     .header-left {
         display: flex;
         align-items: center;
-        gap: 10px;
+        gap: 8px;
         min-width: 0;
         flex: 1;
     }
@@ -66,7 +70,7 @@
     .header-right {
         display: flex;
         align-items: center;
-        gap: 8px;
+        gap: 6px;
         flex-shrink: 0;
     }
 
@@ -101,7 +105,7 @@
     }
 
     .header-title {
-        font-size: 13px;
+        font-size: clamp(11px, 1.4vw, 13.5px);
         font-weight: 600;
         letter-spacing: 0.3px;
         white-space: nowrap;
@@ -113,7 +117,7 @@
 
     .user-chip {
         font-size: 11px;
-        color: rgba(255, 255, 255, 0.9);
+        color: rgba(255, 255, 255, 0.92);
         white-space: nowrap;
         flex-shrink: 0;
         padding: 6px 12px;
@@ -131,7 +135,7 @@
         display: flex;
         flex-direction: column;
         width: 100%;
-        padding: 12px;
+        padding: clamp(8px, 1.4vw, 14px);
         min-height: 0;
         overflow: hidden;
     }
@@ -158,15 +162,18 @@
         border-radius: var(--radius);
         box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
         overflow: hidden;
-        flex-shrink: 0;
+        flex: 1 0 auto;
+        display: flex;
+        flex-direction: column;
     }
 
-    /* Grid kotak ala SAP Fiori Launchpad */
+    /* Grid kotak responsif ala SAP Fiori Launchpad */
     .menu-grid {
         display: grid;
-        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-        gap: 12px;
-        padding: 14px;
+        grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 18vw, 220px), 1fr));
+        gap: clamp(10px, 1.5vw, 16px);
+        padding: clamp(10px, 1.6vw, 18px);
+        align-content: start;
     }
 
     .menu-card {
@@ -174,8 +181,8 @@
         flex-direction: column;
         align-items: center;
         justify-content: center;
-        gap: 10px;
-        padding: 16px 12px;
+        gap: clamp(8px, 1.2vw, 12px);
+        padding: clamp(12px, 1.8vw, 20px) clamp(10px, 1.2vw, 14px);
         background: #fff;
         border: 1px solid var(--border);
         border-radius: var(--radius);
@@ -201,13 +208,13 @@
     .menu-card:active { transform: translateY(0); }
 
     .menu-card-icon {
-        width: 48px;
-        height: 48px;
+        width: clamp(40px, 5vw, 54px);
+        height: clamp(40px, 5vw, 54px);
         border-radius: var(--radius);
         display: flex;
         align-items: center;
         justify-content: center;
-        font-size: 20px;
+        font-size: clamp(16px, 2.2vw, 22px);
         flex-shrink: 0;
         border: 1px solid;
     }
@@ -224,17 +231,19 @@
     }
 
     .menu-card-title {
-        font-size: 13px;
+        font-size: clamp(12px, 1.3vw, 14px);
         font-weight: 700;
         color: var(--text-main);
         margin-bottom: 4px;
         line-height: 1.25;
+        overflow-wrap: anywhere;
     }
 
     .menu-card-desc {
-        font-size: 11px;
+        font-size: clamp(10px, 1.05vw, 11.5px);
         color: var(--text-sub);
         line-height: 1.3;
+        overflow-wrap: anywhere;
     }
 
     /* ===== EMBED / IFRAME VIEW (FULL TANPA CELAH) ===== */
@@ -348,51 +357,43 @@
     footer.hidden { display: none; }
 
     /* ===== RESPONSIVE ===== */
-    @media (max-width: 768px) {
-        .app-header { padding: 6px 12px; gap: 8px; min-height: 46px; }
-        .user-chip { display: none; }
-        .header-title { font-size: 11px; }
+    @media (max-width: 900px) {
+        .menu-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
 
+    @media (max-width: 768px) {
+        .app-header { padding: 6px 10px; min-height: 46px; }
+        .user-chip { display: none; }
         .main { padding: 8px; }
         .main.embed-mode { padding: 0; }
-
-        .menu-grid {
-            grid-template-columns: repeat(2, 1fr);
-            gap: 10px;
-            padding: 10px;
-        }
-
-        .menu-card { padding: 12px 10px; gap: 8px; }
-        .menu-card-icon { width: 42px; height: 42px; font-size: 18px; }
-        .menu-card-title { font-size: 12px; }
-        .menu-card-desc { font-size: 10px; }
     }
 
     @media (max-width: 480px) {
-        .app-header { padding: 5px 10px; gap: 6px; }
         .icon-btn { width: 32px; height: 32px; font-size: 12px; }
-        .header-title { font-size: 11px; }
-
         .main { padding: 6px; }
         .main.embed-mode { padding: 0; }
-
         .menu-grid {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 8px;
             padding: 8px;
         }
-
         .menu-card {
+            aspect-ratio: auto;
+            min-height: 132px;
             padding: 12px 8px;
-            gap: 8px;
-            aspect-ratio: 1 / 1;
         }
-
-        .menu-card-icon { width: 38px; height: 38px; font-size: 16px; }
-        .menu-card-title { font-size: 12px; }
-        .menu-card-desc { font-size: 10px; }
-
         footer { font-size: 9px; padding: 6px; }
+    }
+
+    @media (max-width: 340px) {
+        .menu-grid {
+            grid-template-columns: minmax(0, 1fr);
+        }
+        .menu-card {
+            min-height: 112px;
+        }
     }
 </style>
 </head>
@@ -513,19 +514,16 @@
     let fallbackTimeout = null;
 
     function openEmbed(title, url, mode) {
-        // Mode "blank" = buka tab baru, tidak embed
         if (mode === 'blank') {
             window.open(url, '_blank', 'noopener,noreferrer');
             return;
         }
 
-        // Tampilkan embed view full tanpa celah
         launcher.classList.add('hidden');
         embedView.classList.add('active');
         mainContainer.classList.add('embed-mode');
         appFooter.classList.add('hidden');
 
-        // Header: sembunyikan home & userChip, tampil back & externalBtn
         homeBtn.classList.add('hidden');
         userChip.classList.add('hidden');
         backBtn.classList.remove('hidden');
@@ -533,14 +531,12 @@
         externalBtn.classList.remove('hidden');
         headerTitle.textContent = title;
 
-        // Loading state & siapkan tombol fallback
         embedLoading.classList.remove('hidden');
         embedLoadingText.textContent = `Memuat ${title}...`;
         fallbackBtn.href = url;
         fallbackBtn.classList.add('hidden');
         embedFrame.src = 'about:blank';
 
-        // Tampilkan tombol fallback di layar loading jika muat lebih dari 4 detik
         clearTimeout(fallbackTimeout);
         fallbackTimeout = setTimeout(() => {
             if (!embedLoading.classList.contains('hidden')) {
@@ -548,7 +544,6 @@
             }
         }, 4000);
 
-        // Load iframe
         embedFrame.onload = () => {
             clearTimeout(loadingTimeout);
             clearTimeout(fallbackTimeout);
@@ -563,7 +558,6 @@
 
         embedFrame.src = url;
 
-        // Fallback timeout otomatis tutup spinner setelah 12 detik
         clearTimeout(loadingTimeout);
         loadingTimeout = setTimeout(() => {
             if (!embedLoading.classList.contains('hidden')) {
@@ -576,14 +570,12 @@
         clearTimeout(loadingTimeout);
         clearTimeout(fallbackTimeout);
 
-        // Kembali ke launcher
         embedView.classList.remove('active');
         launcher.classList.remove('hidden');
         mainContainer.classList.remove('embed-mode');
         appFooter.classList.remove('hidden');
         embedFrame.src = 'about:blank';
 
-        // Header: tampil home & userChip, sembunyikan back & externalBtn
         homeBtn.classList.remove('hidden');
         userChip.classList.remove('hidden');
         backBtn.classList.add('hidden');
